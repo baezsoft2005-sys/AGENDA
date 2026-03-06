@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reserva - Tus Datos Personales</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <style>
+        :root {
+            --primary-color: #6200ee;
+            --primary-light: #9d46ff;
+            --secondary-color: #03dac6;
+            --surface-color: #ffffff;
+            --background-color: #f5f5f5;
+            --text-primary: #212121;
+            --text-secondary: #666666;
+            --border-color: #e0e0e0;
+            --success-color: #4caf50;
+            --error-color: #f44336;
+            --card-shadow: 0 4px 12px rgba(0,0,0,0.08);
+            --card-shadow-hover: 0 8px 24px rgba(0,0,0,0.12);
+        }
+
+        body {
+            background-color: var(--background-color);
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+            color: var(--text-primary);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 800px;
+            animation: fadeIn 0.5s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Header */
+        .header-card {
+            background: linear-gradient(135deg, var(--primary-color), var(--primary-light));
+            color: white;
+            border-radius: 24px;
+            padding: 2.5rem;
+            margin-bottom: 2rem;
+            box-shadow: var(--card-shadow);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header-card::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: var(--secondary-color);
+        }
+
+        .header-card h2 {
+            font-weight: 800;
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 1rem;
+        }
+
+        .step-indicator {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 1rem;
+            margin-top: 1.5rem;
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        .step-number {
+            background: rgba(255, 255, 255, 0.2);
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+        }
+
+        /* Formulario card */
+        .form-card {
+            background: var(--surface-color);
+            border-radius: 20px;
+            padding: 2.5rem;
+            box-shadow: var(--card-shadow);
+            border: 1px solid var(--border-color);
+        }
+
+        .form-header {
+            margin-bottom: 2rem;
+            padding-bottom: 1.5rem;
+            border-bottom: 2px solid #f0f0f0;
+        }
+
+        .form-header h3 {
+            color: var(--primary-color);
+            font-weight: 700;
+            font-size: 1.75rem;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            margin: 0;
+        }
+
+        .form-subtitle {
+            color: var(--text-secondary);
+            font-size: 1.1rem;
+            margin-top: 0.75rem;
+            line-height: 1.6;
+        }
+
+        /* Campos del formulario */
+        .form-label {
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 0.75rem;
+            display: block;
+            font-size: 0.95rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .form-label::after {
+            content: "*";
+            color: var(--error-color);
+            margin-left: 0.25rem;
+            opacity: 0;
+        }
+
+        .form-label[for]:has(+ input[required])::after,
+        .form-label[for]:has(+ textarea[required])::after {
+            opacity: 1;
+        }
+
+        .form-label:not(:has(+ *[required]))::after {
+            content: "";
+            display: none;
+        }
+
+        .form-control {
+            border: 2px solid var(--border-color);
+            border-radius: 12px;
+            padding: 1rem 1.25rem;
+            font-size: 1.05rem;
+            transition: all 0.3s ease;
+            background-color: white;
+            color: var(--text-primary);
+        }
+
+        .form-control:focus {
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 4px rgba(98, 0, 238, 0.1);
+            outline: none;
+        }
+
+        .form-control::placeholder {
+            color: #9e9e9e;
+            font-weight: 400;
+        }
+
+        .form-text {
+            color: var(--text-secondary);
+            font-size: 0.85rem;
+            margin-top: 0.5rem;
+            display: block;
+            font-weight: 400;
+        }
+
+        /* Grupos de campos */
+        .form-row {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.5rem;
+        }
+
+        @media (max-width: 576px) {
+            .form-row {
+                grid-template-columns: 1fr;
+                gap: 1rem;
+            }
+        }
+
+        .mb-4 {
+            margin-bottom: 1.75rem !important;
+        }
+
+        /* Textarea específico */
+        textarea.form-control {
+            resize: vertical;
+            min-height: 120px;
+            line-height: 1.6;
+            font-family: inherit;
+        }
+
+        /* Botón de envío */
+        .btn-submit {
+            background: linear-gradient(135deg, var(--primary-color), var(--primary-light));
+            color: white;
+            border: none;
+            border-radius: 14px;
+            padding: 1.25rem 2.5rem;
+            font-size: 1.1rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.75rem;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(98, 0, 238, 0.3);
+            margin-top: 2rem;
+        }
+
+        .btn-submit:hover:not(:disabled) {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(98, 0, 238, 0.4);
+        }
+
+        .btn-submit:active:not(:disabled) {
+            transform: translateY(-1px);
+        }
+
+        .btn-submit:disabled {
+            background: var(--text-secondary);
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+
+        /* Loading state */
+        .loading {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid rgba(255, 255, 255, 0.3);
+            border-top-color: white;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* Volver link */
+        .back-link {
+            text-align: center;
+            margin-top: 1.5rem;
+        }
+
+        .back-link a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            padding: 0.75rem 1.5rem;
+            border-radius: 10px;
+        }
+
+        .back-link a:hover {
+            color: var(--primary-color);
+            background: rgba(98, 0, 238, 0.1);
+        }
+
+        /* Validación visual */
+        .form-control:invalid:not(:placeholder-shown) {
+            border-color: var(--error-color);
+        }
+
+        .form-control:valid:not(:placeholder-shown) {
+            border-color: var(--success-color);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            body {
+                padding: 15px;
+            }
+
+            .header-card {
+                padding: 2rem;
+                border-radius: 20px;
+            }
+
+            .header-card h2 {
+                font-size: 2rem;
+                flex-direction: column;
+                gap: 0.5rem;
+            }
+
+            .form-card {
+                padding: 2rem;
+            }
+
+            .form-header h3 {
+                font-size: 1.5rem;
+            }
+
+            .form-control {
+                padding: 0.875rem 1rem;
+            }
+        }
+
+        @media (max-width: 576px) {
+            body {
+                padding: 10px;
+            }
+
+            .header-card {
+                padding: 1.75rem;
+                border-radius: 16px;
+            }
+
+            .header-card h2 {
+                font-size: 1.75rem;
+            }
+
+            .form-card {
+                padding: 1.75rem;
+            }
+
+            .form-control {
+                padding: 0.75rem;
+                font-size: 1rem;
+            }
+
+            .btn-submit {
+                padding: 1rem 2rem;
+                font-size: 1rem;
+            }
+        }
+
+        @media (max-width: 400px) {
+            .header-card {
+                padding: 1.5rem;
+            }
+
+            .header-card h2 {
+                font-size: 1.5rem;
+            }
+
+            .form-card {
+                padding: 1.5rem;
+            }
+        }
+
+        /* Campo de teléfono especial */
+        #telefono {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            letter-spacing: 0.5px;
+        }
+
+        /* Campo de email especial */
+        #email {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        /* Animación para campos */
+        .form-group {
+            animation: slideUp 0.5s ease-out;
+            animation-fill-mode: both;
+        }
+
+        .form-group:nth-child(1) { animation-delay: 0.1s; }
+        .form-group:nth-child(2) { animation-delay: 0.2s; }
+        .form-group:nth-child(3) { animation-delay: 0.3s; }
+        .form-group:nth-child(4) { animation-delay: 0.4s; }
+        .form-group:nth-child(5) { animation-delay: 0.5s; }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Ayuda contextual */
+        .help-text {
+            background: #f8f9ff;
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+            border-left: 4px solid var(--primary-color);
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+        }
+
+        .help-text i {
+            color: var(--primary-color);
+            font-size: 1.5rem;
+            flex-shrink: 0;
+        }
+
+        .help-text p {
+            color: var(--text-primary);
+            margin: 0;
+            font-weight: 500;
+            line-height: 1.6;
+        }
+    </style>
+</head>
+<body>
+    <div class="container py-4">
+        <!-- Header -->
+        <div class="header-card">
+            <h2>
+                <i class="bi bi-person-circle"></i>
+                Reserva de Turno
+            </h2>
+            <div class="step-indicator">
+                <span class="step-number">4</span>
+                <span>Paso 4: Tus datos personales</span>
+            </div>
+        </div>
+
+        <!-- Formulario card -->
+        <div class="form-card">
+            <div class="form-header">
+                <h3>
+                    <i class="bi bi-person-vcard"></i>
+                    Información Personal
+                </h3>
+                <p class="form-subtitle">
+                    Por favor completa tus datos para finalizar la reserva. Los campos marcados con * son obligatorios.
+                </p>
+            </div>
+
+            <!-- Ayuda contextual -->
+            <div class="help-text">
+                <i class="bi bi-info-circle"></i>
+                <p>
+                    Tu información será utilizada únicamente para confirmar la reserva y contactarte en caso necesario.
+                    Todos los datos son tratados con confidencialidad.
+                </p>
+            </div>
+
+            <form action="/reservas/<%= reserva.empresaRuta %>/cliente" method="POST" id="clienteForm">
+                <!-- Nombre y Apellido en fila -->
+                <div class="form-row">
+                    <div class="form-group mb-4">
+                        <label for="nombre" class="form-label">Nombre</label>
+                        <input type="text" 
+                               class="form-control" 
+                               id="nombre" 
+                               name="nombre" 
+                               required
+                               placeholder="Ej: Juan"
+                               autocomplete="given-name">
+                        <small class="form-text">Tu nombre de pila</small>
+                    </div>
+
+                    <div class="form-group mb-4">
+                        <label for="apellido" class="form-label">Apellido</label>
+                        <input type="text" 
+                               class="form-control" 
+                               id="apellido" 
+                               name="apellido" 
+                               required
+                               placeholder="Ej: Pérez"
+                               autocomplete="family-name">
+                        <small class="form-text">Tu apellido</small>
+                    </div>
+                </div>
+
+                <!-- Teléfono -->
+                <div class="form-group mb-4">
+                    <label for="telefono" class="form-label">Teléfono</label>
+                    <input type="tel" 
+                           class="form-control" 
+                           id="telefono" 
+                           name="telefono" 
+                           required
+                           autocomplete="tel">
+                    <small class="form-text">Número donde podamos contactarte</small>
+                </div>
+
+                <!-- Email -->
+                <div class="form-group mb-4">
+                    <label for="email" class="form-label">Email</label>
+                    <input type="email" 
+                           class="form-control" 
+                           id="email" 
+                           name="email"
+                           placeholder="Ej: juan.perez@ejemplo.com"
+                           autocomplete="email">
+                    <small class="form-text">Para enviarte la confirmación de la reserva</small>
+                </div>
+
+                <!-- Observaciones -->
+                <div class="form-group mb-4">
+                    <label for="observaciones" class="form-label">Observaciones</label>
+                    <textarea class="form-control" 
+                              id="observaciones" 
+                              name="observaciones"
+                              placeholder="Información adicional que quieras compartir (opcional)"
+                              rows="4"></textarea>
+                    <small class="form-text">Alergias, necesidades especiales, etc.</small>
+                </div>
+
+                <!-- Botón de envío -->
+                <button type="submit" class="btn-submit" id="submitBtn">
+                    <i class="bi bi-arrow-right"></i>
+                    <span>Siguiente: Confirmar Reserva</span>
+                </button>
+
+                <!-- Volver -->
+                <div class="back-link">
+                    <a href="/reservas/<%= reserva.empresaRuta %>/calendario">
+                        <i class="bi bi-arrow-left"></i>
+                        Volver a seleccionar horario
+                    </a>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const clienteForm = document.getElementById('clienteForm');
+            const submitBtn = document.getElementById('submitBtn');
+            
+            // Validación en tiempo real
+            const nombreInput = document.getElementById('nombre');
+            const apellidoInput = document.getElementById('apellido');
+            const telefonoInput = document.getElementById('telefono');
+            const emailInput = document.getElementById('email');
+
+            
+            // Capitalizar primera letra de nombre y apellido
+            function capitalizeFirstLetter(string) {
+                return string.charAt(0).toUpperCase() + string.slice(1).toLowerCase();
+            }
+            
+            nombreInput.addEventListener('blur', function() {
+                if (this.value) {
+                    this.value = capitalizeFirstLetter(this.value.trim());
+                }
+            });
+            
+            apellidoInput.addEventListener('blur', function() {
+                if (this.value) {
+                    this.value = capitalizeFirstLetter(this.value.trim());
+                }
+            });
+            
+            // Validar email opcional
+            emailInput.addEventListener('blur', function() {
+                if (this.value && !this.validity.valid) {
+                    this.style.borderColor = 'var(--error-color)';
+                } else if (this.value) {
+                    this.style.borderColor = 'var(--success-color)';
+                } else {
+                    this.style.borderColor = 'var(--border-color)';
+                }
+            });
+            
+            // Manejar envío del formulario
+            clienteForm.addEventListener('submit', function(e) {
+                // Validación básica
+                if (!nombreInput.value.trim() || !apellidoInput.value.trim() || !telefonoInput.value.trim()) {
+                    e.preventDefault();
+                    alert('Por favor completa los campos obligatorios (Nombre, Apellido y Teléfono)');
+                    return;
+                }
+                
+                // Validar teléfono (mínimo 8 dígitos)
+                const phoneDigits = telefonoInput.value.replace(/\D/g, '');
+                if (phoneDigits.length < 8) {
+                    e.preventDefault();
+                    alert('Por favor ingresa un número de teléfono válido (mínimo 8 dígitos)');
+                    telefonoInput.focus();
+                    return;
+                }
+                
+                // Mostrar estado de carga
+                const originalHtml = submitBtn.innerHTML;
+                submitBtn.innerHTML = `
+                    <div class="loading"></div>
+                    <span>Procesando...</span>
+                `;
+                submitBtn.disabled = true;
+                
+                // Restaurar después de 5 segundos (por si hay error)
+                setTimeout(() => {
+                    submitBtn.innerHTML = originalHtml;
+                    submitBtn.disabled = false;
+                }, 5000);
+            });
+            
+            // Auto-focus en el primer campo
+            setTimeout(() => {
+                nombreInput.focus();
+            }, 500);
+            
+            // Animaciones para los campos
+            const formGroups = document.querySelectorAll('.form-group');
+            formGroups.forEach((group, index) => {
+                group.style.animationDelay = `${index * 0.1}s`;
+            });
+        });
+    </script>
+</body>
+</html>

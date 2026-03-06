@@ -1,0 +1,38 @@
+
+<h3>Asignar Servicios a <%= profesional.nombre %> <%= profesional.apellido %></h3>
+
+<% if (errors && errors.length > 0) { %>
+  <div class="alert alert-warning">
+    <ul>
+      <% errors.forEach(err => { %>
+        <li><%= err %></li>
+      <% }) %>
+    </ul>
+  </div>
+<% } %>
+
+<form method="POST" action="/profesionales/<%= profesional.profesional_id %>/servicios" class="card card-body bg-white">
+
+  <div class="mb-3">
+    <label>Servicios asignados</label>
+    <select name="servicios" class="form-select" multiple data-live-search="true">
+      <% servicios.forEach(s => { %>
+        <option value="<%= s.servicio_id %>" <%= selectedServicios.includes(s.servicio_id) ? 'selected' : '' %>>
+          <%= s.nombre %>
+        </option>
+      <% }) %>
+    </select>
+    <small class="text-muted">Mantener Ctrl/Cmd para seleccionar múltiples servicios</small>
+  </div>
+
+  <div class="d-flex justify-content-end gap-2">
+    <a href="/profesionales/<%= profesional.profesional_id %>" class="btn btn-secondary">Cancelar</a>
+    <button class="btn btn-success">Guardar</button>
+  </div>
+
+</form>
+
+<script>
+  // Opcional: si usas bootstrap-select o select2 para búsqueda
+  // $('select[data-live-search="true"]').selectpicker();
+</script>

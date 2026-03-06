@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sistema de Clientes</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+  body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f8f9fa;
+    padding-top: 85px; /* Aumentado para nuevo header más grande */
+  }
+  
+  /* HEADER MEJORADO */
+  .navbar {
+    background: linear-gradient(135deg, #4a6fa5 0%, #2c3e50 100%) !important;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    padding: 0.8rem 0;
+    transition: all 0.3s ease;
+  }
+  
+  .navbar.scrolled {
+    padding: 0.5rem 0;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+  }
+  
+  .navbar-brand {
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: white !important;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    transition: transform 0.3s ease;
+  }
+  
+  .navbar-brand:hover {
+    transform: scale(1.05);
+  }
+  
+  .navbar-brand i {
+    font-size: 2rem;
+    background: rgba(255, 255, 255, 0.15);
+    padding: 10px;
+    border-radius: 50%;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  }
+  
+  .navbar-nav .nav-link {
+    color: rgba(255, 255, 255, 0.9) !important;
+    font-weight: 500;
+    padding: 0.7rem 1.2rem !important;
+    margin: 0 3px;
+    border-radius: 8px;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+  }
+  
+  .navbar-nav .nav-link:before {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    width: 0;
+    height: 2px;
+    background-color: #ffd43b;
+    transition: all 0.3s ease;
+    transform: translateX(-50%);
+  }
+  
+  .navbar-nav .nav-link:hover:before,
+  .navbar-nav .nav-link.active:before {
+    width: 80%;
+  }
+  
+  .navbar-nav .nav-link:hover {
+    color: white !important;
+    background-color: rgba(255, 255, 255, 0.1);
+    transform: translateY(-2px);
+  }
+  
+  .navbar-nav .nav-link.active {
+    color: white !important;
+    font-weight: 600;
+    background-color: rgba(255, 255, 255, 0.15);
+  }
+  
+  .navbar-toggler {
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    padding: 0.4rem 0.7rem;
+  }
+  
+  .navbar-toggler:focus {
+    box-shadow: 0 0 0 3px rgba(255, 212, 59, 0.3);
+  }
+  
+  .navbar-toggler-icon {
+    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba%28255, 255, 255, 0.9%29' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
+  }
+  
+  /* Badge para indicar página actual */
+  .badge-indicator {
+    position: absolute;
+    top: 5px;
+    right: 5px;
+    font-size: 0.6rem;
+    padding: 2px 5px;
+    background-color: #ffd43b;
+    color: #2c3e50;
+    border-radius: 10px;
+    font-weight: bold;
+  }
+  
+  /* Estilos para el contenido de ejemplo */
+  .demo-content {
+    padding: 2rem;
+    background-color: white;
+    border-radius: 12px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+    margin-top: 2rem;
+  }
+  
+  .demo-content h2 {
+    color: #2c3e50;
+    margin-bottom: 1.5rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 2px solid #4a6fa5;
+  }
+  
+  table th, table td {
+    vertical-align: middle !important;
+  }
+  .btn {
+    min-width: 90px;
+  }
+  input, select, textarea {
+    font-size: 1rem;
+  }
+  .form-label {
+    font-weight: 600;
+  }
+  
+  /* Responsive adicional */
+  @media (max-width: 992px) {
+    .navbar-nav {
+      padding: 1rem 0;
+    }
+    
+    .navbar-nav .nav-link {
+      padding: 0.8rem 1rem !important;
+      margin: 3px 0;
+      text-align: center;
+    }
+    
+    .navbar-nav .nav-link:before {
+      display: none;
+    }
+    
+    .navbar-collapse {
+      background: rgba(44, 62, 80, 0.95);
+      border-radius: 10px;
+      margin-top: 10px;
+      padding: 10px;
+      box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+    }
+    
+    body {
+      padding-top: 75px;
+    }
+  }
+  
+  @media (max-width: 576px) {
+    .navbar-brand {
+      font-size: 1.5rem;
+    }
+    
+    .navbar-brand i {
+      font-size: 1.7rem;
+      padding: 8px;
+    }
+    
+    .demo-content {
+      padding: 1.5rem;
+    }
+  }
+</style>
+</head>
+<body>
+<!-- HEADER MEJORADO -->
+<nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+  <div class="container">
+    <a class="navbar-brand" href="/clientes">
+      <i class="fas fa-users-cog"></i>
+      <span>Sistema Clientes</span>
+    </a>
+    
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <ul class="navbar-nav ms-auto">
+        <li class="nav-item">
+          <a class="nav-link active" href="/clientes">
+            <i class="fas fa-list me-1"></i> Clientes
+            <span class="badge-indicator">Actual</span>
+          </a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="/clientes/create">
+            <i class="fas fa-user-plus me-1"></i> Nuevo Cliente
+          </a>
+        </li>
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+            <i class="fas fa-cog me-1"></i> Configuración
+          </a>
+          <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="navbarDropdown">
+            <li><a class="dropdown-item" href="#"><i class="fas fa-user-cog me-2"></i> Perfil</a></li>
+            <li><a class="dropdown-item" href="#"><i class="fas fa-bell me-2"></i> Notificaciones</a></li>
+            <li><hr class="dropdown-divider"></li>
+            <li><a class="dropdown-item" href="#"><i class="fas fa-sign-out-alt me-2"></i> Cerrar Sesión</a></li>
+          </ul>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="#">
+            <i class="fas fa-question-circle me-1"></i> Ayuda
+          </a>
+        </li>
+      </ul>
+      
+      <!-- Indicador de usuario (opcional) -->
+      <div class="d-none d-lg-flex align-items-center ms-3 ps-3 border-start border-light border-opacity-25">
+        <div class="text-white">
+          <div class="small">Usuario</div>
+          <div class="fw-bold">Admin</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- Contenido de ejemplo para demostrar el header -->
+<div class="container">
+  <div class="demo-content">
+    <h2><i class="fas fa-users me-2"></i> Lista de Clientes</h2>
+    <p>Este es un contenido de ejemplo para demostrar cómo se ve el header mejorado con contenido debajo.</p>
+    
+    <div class="alert alert-info">
+      <i class="fas fa-info-circle me-2"></i>
+      El header ahora incluye:
+      <ul class="mb-0 mt-2">
+        <li>Diseño moderno con gradiente y efectos visuales</li>
+        <li>Totalmente responsivo para móviles y tablets</li>
+        <li>Iconos FontAwesome para mejor experiencia visual</li>
+        <li>Menú desplegable para opciones adicionales</li>
+        <li>Indicador de la página actual</li>
+        <li>Efectos de transición y hover mejorados</li>
+      </ul>
+    </div>
+    
+    <div class="row mt-4">
+      <div class="col-md-6">
+        <div class="card h-100">
+          <div class="card-body">
+            <h5 class="card-title"><i class="fas fa-mobile-alt me-2"></i> Responsive Design</h5>
+            <p class="card-text">El header se adapta perfectamente a todos los tamaños de pantalla. En dispositivos móviles, el menú se convierte en un acordeón desplegable fácil de usar.</p>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-6">
+        <div class="card h-100">
+          <div class="card-body">
+            <h5 class="card-title"><i class="fas fa-palette me-2"></i> Mejoras Visuales</h5>
+            <p class="card-text">Incluye gradientes, sombras, iconos y efectos de hover que mejoran la experiencia de usuario y dan un aspecto más profesional al sistema.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+  // Efecto de navbar al hacer scroll
+  window.addEventListener('scroll', function() {
+    const navbar = document.querySelector('.navbar');
+    if (window.scrollY > 20) {
+      navbar.classList.add('scrolled');
+    } else {
+      navbar.classList.remove('scrolled');
+    }
+  });
+  
+  // Resaltar elemento activo del menú
+  document.addEventListener('DOMContentLoaded', function() {
+    const currentPage = window.location.pathname;
+    const navLinks = document.querySelectorAll('.navbar-nav .nav-link');
+    
+    navLinks.forEach(link => {
+      link.classList.remove('active');
+      if (link.getAttribute('href') === currentPage) {
+        link.classList.add('active');
+      }
+    });
+    
+    // Si estamos en la página de ejemplo, activar "Clientes"
+    if (currentPage === '/' || currentPage === '/clientes') {
+      document.querySelector('a[href="/clientes"]').classList.add('active');
+    }
+  });
+</script>
+</body>
+</html>

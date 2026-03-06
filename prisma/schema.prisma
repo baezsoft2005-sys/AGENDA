@@ -1,0 +1,229 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model agenda_slot {
+  slot_id        BigInt        @id @default(autoincrement())
+  profesional_id BigInt
+  fecha          String
+  hora_inicio    String
+  hora_fin       String
+  disponible     Boolean?      @default(true)
+  profesionales  profesionales @relation(fields: [profesional_id], references: [profesional_id], onDelete: NoAction, onUpdate: NoAction)
+  turnos         turnos[]
+
+  @@unique([profesional_id, fecha, hora_inicio, hora_fin], map: "ux_slot_unico")
+}
+
+model audit_log {
+  audit_id    BigInt  @id @default(autoincrement())
+  tabla       String? @db.VarChar(50)
+  accion      String? @db.VarChar(20)
+  registro_id BigInt?
+  usuario     String? @db.VarChar(100)
+  fecha       String?
+}
+
+model clientes {
+  cliente_id     BigInt          @id @default(autoincrement())
+  nombre         String          @db.VarChar(100)
+  apellido       String          @db.VarChar(100)
+  telefono       String?         @db.VarChar(20)
+  email          String?         @db.VarChar(150)
+  observaciones  String?
+  estado         estado_general? @default(ACTIVO)
+  creado_en      String?
+  actualizado_en String?
+  
+  // 🔹 NUEVO: Relación con empresa (OPCIONAL)
+  empresa_id     BigInt?
+  empresas       empresas?       @relation(fields: [empresa_id], references: [empresa_id], onDelete: SetNull, onUpdate: NoAction)
+  
+  turnos         turnos[]
+
+  @@index([telefono], map: "idx_cliente_telefono")
+  @@index([empresa_id], map: "idx_cliente_empresa")
+}
+
+model profesional_bloqueo {
+  bloqueo_id     BigInt        @id @default(autoincrement())
+  profesional_id BigInt
+  fecha          String
+  hora_inicio    String?
+  hora_fin       String?
+  motivo         String?       @db.VarChar(200)
+  creado_en      String?
+  profesionales  profesionales @relation(fields: [profesional_id], references: [profesional_id], onDelete: NoAction, onUpdate: NoAction)
+
+  @@index([profesional_id, fecha], map: "idx_bloqueo_prof_fecha")
+}
+
+model profesional_horario {
+  horario_id     BigInt          @id @default(autoincrement())
+  profesional_id BigInt
+  dia_semana     Int
+  hora_inicio    String
+  hora_fin       String
+  estado         estado_general? @default(ACTIVO)
+  profesionales  profesionales   @relation(fields: [profesional_id], references: [profesional_id], onDelete: NoAction, onUpdate: NoAction)
+
+  @@index([profesional_id, dia_semana], map: "idx_horario_profesional")
+}
+
+model profesional_servicio {
+  profesional_id BigInt
+  servicio_id    BigInt
+  profesionales  profesionales @relation(fields: [profesional_id], references: [profesional_id], onDelete: NoAction, onUpdate: NoAction)
+  servicios      servicios     @relation(fields: [servicio_id], references: [servicio_id], onDelete: NoAction, onUpdate: NoAction)
+
+  @@id([profesional_id, servicio_id])
+}
+
+model profesionales {
+  profesional_id       BigInt                 @id @default(autoincrement())
+  nombre               String                 @db.VarChar(100)
+  apellido             String                 @db.VarChar(100)
+  especialidad         String?                @db.VarChar(100)
+  estado               estado_general?        @default(ACTIVO)
+  creado_en            String?
+
+  // 🔹 NUEVO
+  empresa_id           BigInt
+  empresas             empresas               @relation(fields: [empresa_id], references: [empresa_id], onDelete: Cascade, onUpdate: NoAction)
+
+  agenda_slot          agenda_slot[]
+  profesional_bloqueo  profesional_bloqueo[]
+  profesional_horario  profesional_horario[]
+  profesional_servicio profesional_servicio[]
+  turnos               turnos[]
+  usuarios             usuarios[]
+}
+
+model servicios {
+  servicio_id          BigInt                 @id @default(autoincrement())
+  nombre               String                 @db.VarChar(150)
+  descripcion          String?
+  duracion_minutos     Int
+  precio               Decimal                @db.Decimal(12, 2)
+  estado               estado_general?        @default(ACTIVO)
+  creado_en            String?
+  
+  // 🔹 NUEVO: Relación con empresa
+  empresa_id           BigInt
+  empresas             empresas               @relation(fields: [empresa_id], references: [empresa_id], onDelete: Cascade, onUpdate: NoAction)
+  
+  profesional_servicio profesional_servicio[]
+  turno_servicio       turno_servicio[]
+
+  @@index([estado], map: "idx_servicio_estado")
+  @@index([empresa_id], map: "idx_servicio_empresa")
+}
+
+model turno_cancelacion {
+  cancelacion_id BigInt  @id @default(autoincrement())
+  turno_id       BigInt
+  motivo         String?
+  cancelado_en   String?
+  turnos         turnos  @relation(fields: [turno_id], references: [turno_id], onDelete: Cascade, onUpdate: NoAction)
+}
+
+model turno_servicio {
+  turno_servicio_id BigInt    @id @default(autoincrement())
+  turno_id          BigInt
+  servicio_id       BigInt
+  precio            Decimal   @db.Decimal(12, 2)
+  duracion_minutos  Int
+  servicios         servicios @relation(fields: [servicio_id], references: [servicio_id], onDelete: NoAction, onUpdate: NoAction)
+  turnos            turnos    @relation(fields: [turno_id], references: [turno_id], onDelete: Cascade, onUpdate: NoAction)
+}
+
+model turnos {
+  turno_id          BigInt              @id @default(autoincrement())
+  cliente_id        BigInt
+  profesional_id    BigInt
+  slot_id           BigInt?
+  fecha             String
+  hora_inicio       String
+  hora_fin          String
+  estado            estado_turno?       @default(PENDIENTE)
+  observaciones     String?
+  creado_en         String?
+  
+  // 🔹 NUEVO: Para filtros rápidos por empresa
+  empresa_id        BigInt
+  empresas          empresas            @relation(fields: [empresa_id], references: [empresa_id], onDelete: Cascade, onUpdate: NoAction)
+  
+  turno_cancelacion turno_cancelacion[]
+  turno_servicio    turno_servicio[]
+  clientes          clientes            @relation(fields: [cliente_id], references: [cliente_id], onDelete: NoAction, onUpdate: NoAction)
+  profesionales     profesionales       @relation(fields: [profesional_id], references: [profesional_id], onDelete: NoAction, onUpdate: NoAction)
+  agenda_slot       agenda_slot?        @relation(fields: [slot_id], references: [slot_id], onDelete: NoAction, onUpdate: NoAction)
+
+  @@index([fecha], map: "idx_turno_fecha")
+  @@index([profesional_id], map: "idx_turno_profesional")
+  @@index([empresa_id], map: "idx_turno_empresa")
+}
+
+model usuarios {
+  usuario_id      BigInt           @id @default(autoincrement())
+  username        String           @unique @db.VarChar(100)
+  password_hash   String           @db.VarChar(255)
+  rol             rol_usuario
+  estado          estado_general?  @default(ACTIVO)
+
+  // 🔹 NUEVO
+  empresa_id      BigInt
+  empresas        empresas         @relation(fields: [empresa_id], references: [empresa_id], onDelete: Cascade, onUpdate: NoAction)
+
+  // 🔹 OPCIONAL: asignar profesional
+  profesional_id  BigInt?
+  profesionales   profesionales?   @relation(fields: [profesional_id], references: [profesional_id], onDelete: SetNull, onUpdate: NoAction)
+
+  creado_en       String?
+  actualizado_en  String?
+
+  @@index([rol], map: "idx_usuario_rol")
+  @@index([estado], map: "idx_usuario_estado")
+  @@index([empresa_id], map: "idx_usuario_empresa")
+}
+
+enum estado_general {
+  ACTIVO
+  INACTIVO
+}
+
+enum estado_turno {
+  PENDIENTE
+  CONFIRMADO
+  CANCELADO
+  ATENDIDO
+  NO_ASISTIO
+}
+
+enum rol_usuario {
+  SUPERADMIN
+  ADMIN
+  STAFF
+  PROFESIONAL
+}
+
+model empresas {
+  empresa_id BigInt @id @default(autoincrement())
+  nombre     String @db.VarChar(150)
+  ruc        String? @unique @db.VarChar(50)
+  telefono   String? @db.VarChar(20)
+  estado     estado_general? @default(ACTIVO)
+  creado_en  String?
+
+  // 🔹 RELACIONES INVERSA AGREGADAS (esto faltaba)
+  clientes         clientes[]
+  servicios        servicios[]
+  turnos           turnos[]
+  usuarios         usuarios[]
+  profesionales    profesionales[]
+}

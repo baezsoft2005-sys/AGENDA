@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Selección de Empresa</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #6200ee;
+            --primary-light: #9d46ff;
+            --secondary-color: #03dac6;
+            --surface-color: #ffffff;
+            --background-color: #f5f5f5;
+            --text-primary: #212121;
+            --text-secondary: #666666;
+            --border-color: #e0e0e0;
+            --card-shadow: 0 4px 12px rgba(0,0,0,0.08);
+            --card-shadow-hover: 0 8px 24px rgba(0,0,0,0.12);
+        }
+
+        body {
+            background-color: var(--background-color);
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+            color: var(--text-primary);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem 1rem;
+        }
+
+        .container {
+            max-width: 1200px;
+            animation: fadeIn 0.5s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .header-card {
+            background: var(--surface-color);
+            border-radius: 24px;
+            padding: 3rem;
+            margin-bottom: 2.5rem;
+            box-shadow: var(--card-shadow);
+            border: 1px solid var(--border-color);
+            text-align: center;
+        }
+
+        h1 {
+            color: var(--primary-color);
+            font-weight: 800;
+            font-size: 2.75rem;
+            margin-bottom: 1rem;
+            padding-bottom: 1rem;
+            border-bottom: 3px solid var(--primary-light);
+            display: inline-block;
+        }
+
+        .subtitle {
+            color: var(--text-secondary);
+            font-size: 1.1rem;
+            max-width: 600px;
+            margin: 0 auto;
+            line-height: 1.6;
+        }
+
+        .empresas-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .empresa-card {
+            background: var(--surface-color);
+            border-radius: 20px;
+            padding: 2rem;
+            box-shadow: var(--card-shadow);
+            border: 1px solid var(--border-color);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+
+        .empresa-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--card-shadow-hover);
+        }
+
+        .empresa-card::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary-color), var(--primary-light));
+        }
+
+        .empresa-header {
+            margin-bottom: 1.5rem;
+            flex-shrink: 0;
+        }
+
+        .empresa-logo {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, var(--primary-color), var(--primary-light));
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            box-shadow: 0 4px 12px rgba(98, 0, 238, 0.2);
+        }
+
+        .empresa-name {
+            color: var(--text-primary);
+            font-weight: 700;
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+            line-height: 1.3;
+        }
+
+        .empresa-details {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            line-height: 1.5;
+            margin-bottom: 1.5rem;
+            flex-grow: 1;
+        }
+
+        .empresa-link {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.875rem 1.5rem;
+            background: rgba(98, 0, 238, 0.1);
+            color: var(--primary-color);
+            text-decoration: none;
+            border-radius: 12px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+            text-align: center;
+            justify-content: center;
+            margin-top: auto;
+        }
+
+        .empresa-link:hover {
+            background: var(--primary-color);
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(98, 0, 238, 0.3);
+            border-color: var(--primary-color);
+        }
+
+        .empresa-link i {
+            font-size: 1.2rem;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 4rem 2rem;
+            background: var(--surface-color);
+            border-radius: 20px;
+            box-shadow: var(--card-shadow);
+            border: 2px dashed var(--border-color);
+        }
+
+        .empty-icon {
+            font-size: 4rem;
+            color: #bdbdbd;
+            margin-bottom: 1.5rem;
+        }
+
+        .empty-text {
+            color: var(--text-secondary);
+            font-size: 1.1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .badge {
+            display: inline-block;
+            background: rgba(98, 0, 238, 0.1);
+            color: var(--primary-color);
+            padding: 0.4rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        @media (max-width: 768px) {
+            .header-card {
+                padding: 2rem;
+            }
+
+            h1 {
+                font-size: 2.25rem;
+            }
+
+            .empresas-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .empresa-card {
+                padding: 1.75rem;
+            }
+        }
+
+        @media (max-width: 576px) {
+            body {
+                padding: 1rem;
+            }
+
+            .header-card {
+                padding: 1.5rem;
+                border-radius: 16px;
+            }
+
+            h1 {
+                font-size: 1.75rem;
+            }
+
+            .empresa-card {
+                padding: 1.5rem;
+            }
+
+            .empresa-name {
+                font-size: 1.25rem;
+            }
+        }
+
+        /* Animación para las cards */
+        .empresa-card {
+            animation: slideUp 0.5s ease-out;
+            animation-fill-mode: both;
+        }
+
+        .empresa-card:nth-child(1) { animation-delay: 0.1s; }
+        .empresa-card:nth-child(2) { animation-delay: 0.2s; }
+        .empresa-card:nth-child(3) { animation-delay: 0.3s; }
+        .empresa-card:nth-child(4) { animation-delay: 0.4s; }
+        .empresa-card:nth-child(5) { animation-delay: 0.5s; }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .info-item {
+            background: #f8f9ff;
+            padding: 0.75rem;
+            border-radius: 10px;
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+        }
+
+        .info-item strong {
+            color: var(--primary-color);
+            display: block;
+            margin-bottom: 0.25rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header-card">
+            <h1>Seleccioná una Empresa</h1>
+            <p class="subtitle">
+                Elegí la empresa para acceder al sistema de gestión de turnos.
+                Cada empresa tiene su propio entorno independiente.
+            </p>
+        </div>
+
+        <!-- Grid de empresas -->
+        <% if (empresas.length === 0) { %>
+            <div class="empty-state">
+                <div class="empty-icon">
+                    <i class="fas fa-building"></i>
+                </div>
+                <div class="empty-text">
+                    No hay empresas disponibles en este momento
+                </div>
+            </div>
+        <% } else { %>
+            <div class="empresas-grid">
+                <% empresas.forEach((e, index) => { 
+                    const initial = e.nombre.charAt(0).toUpperCase();
+                    const empresaInfo = {
+                        nombre: e.nombre,
+                        link: e.link,
+                        // Información adicional que podrías tener en tu base de datos
+                        descripcion: e.descripcion || 'Sistema de gestión de turnos',
+                        clientes: e.clientes_count || 'N/A',
+                        profesionales: e.profesionales_count || 'N/A',
+                        servicios: e.servicios_count || 'N/A'
+                    };
+                %>
+                    <div class="empresa-card">
+                        <div class="empresa-header">
+                            <div class="empresa-logo">
+                                <%= initial %>
+                            </div>
+                            <h3 class="empresa-name"><%= empresaInfo.nombre %></h3>
+                            <span class="badge">
+                                <i class="fas fa-users"></i> 
+                                <%= empresaInfo.clientes %> clientes
+                            </span>
+                        </div>
+                        
+                        <div class="empresa-details">
+                            <p><%= empresaInfo.descripcion %></p>
+                            
+                            <div class="info-grid">
+                                <div class="info-item">
+                                    <strong><i class="fas fa-user-md"></i> Profesionales</strong>
+                                    <%= empresaInfo.profesionales %>
+                                </div>
+                                <div class="info-item">
+                                    <strong><i class="fas fa-concierge-bell"></i> Servicios</strong>
+                                    <%= empresaInfo.servicios %>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <a href="<%= empresaInfo.link %>" class="empresa-link">
+                            <i class="fas fa-sign-in-alt"></i>
+                            <span>Acceder a <%= empresaInfo.nombre %></span>
+                        </a>
+                    </div>
+                <% }) %>
+            </div>
+        <% } %>
+    </div>
+
+    <!-- Script para FontAwesome si no está incluido -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/js/all.min.js"></script>
+    
+    <script>
+        // Efecto hover mejorado
+        document.addEventListener('DOMContentLoaded', function() {
+            const cards = document.querySelectorAll('.empresa-card');
+            
+            cards.forEach(card => {
+                card.addEventListener('mouseenter', function() {
+                    this.style.transform = 'translateY(-8px)';
+                });
+                
+                card.addEventListener('mouseleave', function() {
+                    this.style.transform = 'translateY(0)';
+                });
+            });
+            
+            // Mostrar información adicional al hacer click
+            const links = document.querySelectorAll('.empresa-link');
+            links.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    const empresaName = this.querySelector('span').textContent.replace('Acceder a ', '');
+                    console.log(`Accediendo a: ${empresaName}`);
+                    // Aquí podrías agregar tracking o analytics
+                });
+            });
+        });
+    </script>
+</body>
+</html>

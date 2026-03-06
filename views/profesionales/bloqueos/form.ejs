@@ -1,0 +1,54 @@
+
+<h3 class="mb-3"><%= bloqueo ? "Editar Bloqueo" : "Nuevo Bloqueo" %></h3>
+
+<% if (errors.length > 0) { %>
+  <div class="alert alert-warning">
+    <ul>
+      <% errors.forEach(err => { %>
+        <li><%= err %></li>
+      <% }) %>
+    </ul>
+  </div>
+<% } %>
+
+<form method="POST" action="<%= bloqueo ? '/profesional_bloqueo/' + bloqueo.bloqueo_id : '/profesional_bloqueo' %>" class="card card-body bg-white">
+
+  <div class="mb-3">
+    <label>Profesional *</label>
+    <select name="profesional_id" class="form-select" required>
+      <option value="">Seleccione</option>
+      <% profesionales.forEach(p => { %>
+        <option value="<%= p.profesional_id %>" <%= bloqueo?.profesional_id == p.profesional_id ? "selected" : "" %>>
+          <%= p.nombre %> <%= p.apellido %>
+        </option>
+      <% }) %>
+    </select>
+  </div>
+
+  <div class="mb-3">
+    <label>Fecha *</label>
+    <input type="date" name="fecha" class="form-control" required value="<%= bloqueo?.fecha ? bloqueo.fecha.toISOString().split('T')[0] : '' %>">
+  </div>
+
+  <div class="row mb-3">
+    <div class="col-12 col-md-6">
+      <label>Hora Inicio</label>
+      <input type="time" name="hora_inicio" class="form-control" value="<%= bloqueo?.hora_inicio || '' %>">
+    </div>
+    <div class="col-12 col-md-6">
+      <label>Hora Fin</label>
+      <input type="time" name="hora_fin" class="form-control" value="<%= bloqueo?.hora_fin || '' %>">
+    </div>
+  </div>
+
+  <div class="mb-3">
+    <label>Motivo</label>
+    <input type="text" name="motivo" class="form-control" maxlength="200" value="<%= bloqueo?.motivo || '' %>">
+  </div>
+
+  <div class="d-flex justify-content-end gap-2">
+    <a href="/profesional_bloqueo" class="btn btn-secondary">Cancelar</a>
+    <button class="btn btn-success">Guardar</button>
+  </div>
+
+</form>

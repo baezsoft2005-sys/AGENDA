@@ -1,0 +1,793 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+  <title>Servicios</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
+  <style>
+    :root {
+      --primary-color: #6200ee;
+      --primary-light: #9d46ff;
+      --secondary-color: #03dac6;
+      --surface-color: #ffffff;
+      --background-color: #f5f5f5;
+      --text-primary: #212121;
+      --text-secondary: #666666;
+      --border-color: #e0e0e0;
+      --success-color: #4caf50;
+      --warning-color: #ff9800;
+      --error-color: #f44336;
+      --info-color: #2196f3;
+      --card-shadow: 0 2px 8px rgba(0,0,0,0.08);
+      --card-shadow-hover: 0 4px 16px rgba(0,0,0,0.12);
+    }
+
+    body {
+      background-color: var(--background-color);
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      color: var(--text-primary);
+      margin: 0;
+      padding: 0;
+    }
+
+    .container {
+      max-width: 1400px;
+      padding: 10px !important;
+    }
+
+    /* Header con título */
+    h1 {
+      color: var(--primary-color);
+      font-weight: 800;
+      font-size: 2rem;
+      margin: 0 0 1rem 0;
+      padding-bottom: 0.75rem;
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    h1 i {
+      font-size: 1.8rem;
+      color: var(--primary-light);
+    }
+
+    h1:after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 60px;
+      height: 4px;
+      background: linear-gradient(90deg, var(--primary-color), var(--primary-light));
+      border-radius: 4px;
+    }
+
+    /* Filtros - Versión móvil */
+    .filters-card {
+      background: #f8f9ff;
+      border-radius: 24px;
+      padding: 1.25rem;
+      margin-bottom: 1.5rem;
+      border: 1px solid #e8eaff;
+      box-shadow: 0 2px 8px rgba(98, 0, 238, 0.05);
+    }
+
+    .filters-card form {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .form-group {
+      width: 100%;
+    }
+
+    .form-label {
+      font-weight: 600;
+      color: var(--text-secondary);
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
+      margin-bottom: 0.35rem;
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    .form-label i {
+      color: var(--primary-color);
+      font-size: 0.9rem;
+    }
+
+    .form-control, .form-select {
+      border: 2px solid var(--border-color);
+      border-radius: 16px;
+      padding: 0.875rem 1.25rem;
+      font-size: 1rem;
+      transition: all 0.2s ease;
+      background-color: white;
+      width: 100%;
+      -webkit-appearance: none;
+      appearance: none;
+      height: auto;
+    }
+
+    .form-control:focus, .form-select:focus {
+      border-color: var(--primary-color);
+      box-shadow: 0 0 0 3px rgba(98, 0, 238, 0.1);
+      outline: none;
+    }
+
+    .form-select {
+      background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3e%3cpath fill='none' stroke='%23666666' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='m2 5 6 6 6-6'/%3e%3c/svg%3e");
+      background-repeat: no-repeat;
+      background-position: right 1.25rem center;
+      background-size: 16px 12px;
+      padding-right: 3rem;
+    }
+
+    /* Botones de acción */
+    .btn {
+      border-radius: 30px;
+      padding: 0.875rem 1.25rem;
+      font-weight: 600;
+      font-size: 0.9rem;
+      border: none;
+      transition: all 0.2s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      width: 100%;
+      text-decoration: none;
+      border: 1.5px solid transparent;
+    }
+
+    .btn i {
+      font-size: 1.1rem;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--primary-color), var(--primary-light));
+      color: white;
+      box-shadow: 0 4px 12px rgba(98, 0, 238, 0.2);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(98, 0, 238, 0.3);
+    }
+
+    .btn-success {
+      background: linear-gradient(135deg, var(--success-color), #45a049);
+      color: white;
+      box-shadow: 0 4px 12px rgba(76, 175, 80, 0.2);
+    }
+
+    .btn-success:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(76, 175, 80, 0.3);
+    }
+
+    /* Vista móvil: Cards de servicios */
+    .servicios-cards {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .servicio-card {
+      background: white;
+      border-radius: 24px;
+      padding: 1.25rem;
+      box-shadow: var(--card-shadow);
+      border: 1px solid var(--border-color);
+      transition: all 0.2s ease;
+      animation: slideIn 0.3s ease-out;
+    }
+
+    @keyframes slideIn {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .servicio-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--card-shadow-hover);
+      border-color: var(--primary-light);
+    }
+
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 1rem;
+      padding-bottom: 0.75rem;
+      border-bottom: 1px dashed var(--border-color);
+    }
+
+    .card-nombre {
+      font-weight: 800;
+      font-size: 1.3rem;
+      color: var(--primary-color);
+      line-height: 1.3;
+    }
+
+    .card-badge {
+      padding: 0.35rem 0.9rem;
+      border-radius: 30px;
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      background: var(--success-color);
+      color: white;
+      white-space: nowrap;
+    }
+
+    .card-badge.inactivo {
+      background: var(--text-secondary);
+    }
+
+    .card-body {
+      display: flex;
+      flex-direction: column;
+      gap: 0.9rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .card-info-item {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      font-size: 0.95rem;
+    }
+
+    .card-info-item i {
+      width: 24px;
+      color: var(--primary-color);
+      font-size: 1.1rem;
+      text-align: center;
+    }
+
+    .card-info-item strong {
+      color: var(--text-secondary);
+      font-weight: 600;
+      margin-right: 0.25rem;
+    }
+
+    .duracion-badge {
+      background: #e3f2fd;
+      color: #1976d2;
+      padding: 0.25rem 0.75rem;
+      border-radius: 30px;
+      font-weight: 600;
+      font-size: 0.85rem;
+      display: inline-block;
+    }
+
+    .precio-text {
+      color: var(--success-color);
+      font-weight: 700;
+      font-size: 1.2rem;
+    }
+
+    .empresa-text {
+      color: var(--text-secondary);
+      background: #f5f5f5;
+      padding: 0.25rem 0.75rem;
+      border-radius: 30px;
+      font-size: 0.85rem;
+    }
+
+    .card-footer {
+      display: flex;
+      gap: 0.5rem;
+      margin-top: 0.5rem;
+      padding-top: 0.75rem;
+      border-top: 1px solid var(--border-color);
+    }
+
+    .card-footer .btn-card {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.35rem;
+      padding: 0.7rem;
+      font-size: 0.8rem;
+      font-weight: 600;
+      border-radius: 30px;
+      text-decoration: none;
+      transition: all 0.2s ease;
+      border: 1.5px solid transparent;
+    }
+
+    .btn-card i {
+      font-size: 0.9rem;
+    }
+
+    .btn-warning-card {
+      background: #fff3e0;
+      color: #e65100;
+      border-color: #ffb74d;
+    }
+
+    .btn-danger-card {
+      background: #ffebee;
+      color: #b71c1c;
+      border-color: #ef9a9a;
+    }
+
+    .btn-warning-card:hover, .btn-danger-card:hover {
+      transform: translateY(-2px);
+      filter: brightness(0.95);
+    }
+
+    /* Tabla para desktop */
+    .table-container {
+      display: none;
+    }
+
+    /* Paginación móvil */
+    .pagination-container {
+      background: var(--surface-color);
+      border-radius: 24px;
+      padding: 1rem;
+      box-shadow: var(--card-shadow);
+      border: 1px solid var(--border-color);
+      margin-top: 1.5rem;
+    }
+
+    .pagination {
+      margin-bottom: 0;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+    }
+
+    .page-item .page-link {
+      border: none;
+      color: var(--text-secondary);
+      padding: 0.6rem 1rem;
+      margin: 0;
+      border-radius: 30px !important;
+      transition: all 0.2s ease;
+      font-weight: 600;
+      font-size: 0.9rem;
+      min-width: 40px;
+      text-align: center;
+      border: 1.5px solid transparent;
+      background: #f5f5f5;
+    }
+
+    .page-item.active .page-link {
+      background: linear-gradient(135deg, var(--primary-color), var(--primary-light));
+      color: white;
+      box-shadow: 0 4px 12px rgba(98, 0, 238, 0.25);
+    }
+
+    .page-item:not(.active) .page-link:hover {
+      background: #e0e0e0;
+      transform: translateY(-1px);
+    }
+
+    /* Empty state */
+    .empty-state {
+      text-align: center;
+      padding: 3rem 1rem;
+      background: #fafafa;
+      border-radius: 24px;
+      border: 2px dashed var(--border-color);
+    }
+
+    .empty-state i {
+      font-size: 3rem;
+      color: #bdbdbd;
+      margin-bottom: 1rem;
+    }
+
+    .empty-state p {
+      color: var(--text-secondary);
+      font-size: 1rem;
+      margin-bottom: 1.5rem;
+    }
+
+    /* Desktop styles */
+    @media (min-width: 992px) {
+      .container {
+        padding: 2rem !important;
+      }
+
+      h1 {
+        font-size: 2.75rem;
+      }
+
+      h1:after {
+        width: 200px;
+      }
+
+      .filters-card form {
+        flex-direction: row;
+        align-items: flex-end;
+        gap: 0.5rem;
+      }
+
+      .filters-card .col-md-3,
+      .filters-card .col-md-2 {
+        flex: 1;
+      }
+
+      .btn {
+        width: auto;
+        min-width: 120px;
+      }
+
+      .servicios-cards {
+        display: none;
+      }
+
+      .table-container {
+        display: block;
+        background: white;
+        border-radius: 20px;
+        overflow: hidden;
+        box-shadow: var(--card-shadow);
+        border: 1px solid var(--border-color);
+        margin-bottom: 2.5rem;
+      }
+
+      table {
+        margin-bottom: 0;
+        border-collapse: separate;
+        border-spacing: 0;
+      }
+
+      thead {
+        background: linear-gradient(135deg, #f0f2ff 0%, #e8eaff 100%);
+      }
+
+      th {
+        font-weight: 700;
+        color: var(--primary-color);
+        text-transform: uppercase;
+        font-size: 0.875rem;
+        letter-spacing: 0.5px;
+        padding: 1.5rem 1.5rem !important;
+        border-bottom: 2px solid var(--border-color) !important;
+      }
+
+      td {
+        padding: 1.5rem 1.5rem !important;
+        border-bottom: 1px solid #f0f0f0;
+        vertical-align: middle;
+      }
+
+      tbody tr {
+        transition: all 0.3s ease;
+      }
+
+      tbody tr:hover {
+        background-color: rgba(98, 0, 238, 0.04);
+        transform: translateX(4px);
+      }
+
+      .service-name {
+        font-weight: 600;
+        color: var(--text-primary);
+        font-size: 1.1rem;
+      }
+
+      .service-duration {
+        background: #e3f2fd;
+        color: #1976d2;
+        padding: 0.5rem 1rem;
+        border-radius: 20px;
+        font-weight: 600;
+        font-size: 0.9rem;
+        display: inline-block;
+      }
+
+      .service-price {
+        color: var(--success-color);
+        font-weight: 700;
+        font-size: 1.1rem;
+      }
+
+      .service-company {
+        color: var(--text-secondary);
+        font-weight: 500;
+      }
+
+      .badge {
+        border-radius: 20px;
+        padding: 0.6rem 1.25rem;
+        font-weight: 600;
+        font-size: 0.8rem;
+      }
+
+      .actions-container {
+        display: flex;
+        gap: 0.75rem;
+        min-width: 220px;
+      }
+
+      .btn-sm {
+        border-radius: 10px;
+        padding: 0.75rem 1rem;
+        font-weight: 600;
+        font-size: 0.85rem;
+        text-transform: uppercase;
+        flex: 1;
+        transition: all 0.2s ease;
+      }
+
+      .btn-sm:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+      }
+    }
+
+    /* Ajustes para móviles pequeños */
+    @media (max-width: 400px) {
+      .card-footer {
+        flex-direction: column;
+      }
+
+      .card-footer .btn-card {
+        width: 100%;
+      }
+
+      .card-header {
+        flex-direction: column;
+        gap: 0.5rem;
+      }
+
+      .card-badge {
+        align-self: flex-start;
+      }
+
+      h1 {
+        font-size: 1.75rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <!-- Header con título -->
+    <h1>
+      <i class="bi bi-grid-3x3-gap-fill"></i> Servicios
+    </h1>
+
+    <!-- FILTROS - Optimizados móvil -->
+    <div class="filters-card">
+      <form method="GET">
+        <div class="form-group">
+          <label class="form-label">
+            <i class="bi bi-search"></i> Buscar servicio
+          </label>
+          <input type="text" name="search" class="form-control"
+            placeholder="Nombre del servicio"
+            value="<%= search %>">
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">
+            <i class="bi bi-filter-circle"></i> Estado
+          </label>
+          <select name="estado" class="form-select">
+            <option value="">Todos</option>
+            <option value="ACTIVO" <%= estado === 'ACTIVO' ? 'selected' : '' %>>Activo</option>
+            <option value="INACTIVO" <%= estado === 'INACTIVO' ? 'selected' : '' %>>Inactivo</option>
+          </select>
+        </div>
+
+        <% if (userRol === 'SUPERADMIN') { %>
+          <div class="form-group">
+            <label class="form-label">
+              <i class="bi bi-building"></i> Empresa
+            </label>
+            <select name="empresa_id" class="form-select">
+              <option value="">Todas</option>
+              <% empresas.forEach(e => { %>
+                <option value="<%= e.empresa_id %>" <%= empresa_id == e.empresa_id ? 'selected' : '' %>>
+                  <%= e.nombre %>
+                </option>
+              <% }) %>
+            </select>
+          </div>
+        <% } %>
+
+        <div style="display: flex; gap: 0.5rem; margin-top: 0.5rem;">
+          <button class="btn btn-primary" style="flex: 1;">
+            <i class="bi bi-funnel"></i> Filtrar
+          </button>
+
+          <a href="/servicios/nuevo" class="btn btn-success" style="flex: 1;">
+            <i class="bi bi-plus-circle"></i> Nuevo
+          </a>
+        </div>
+      </form>
+    </div>
+
+    <!-- VISTA MÓVIL: Cards de servicios -->
+    <div class="servicios-cards">
+      <% if (servicios.length === 0) { %>
+        <div class="empty-state">
+          <i class="bi bi-grid-3x3"></i>
+          <p>No se encontraron servicios</p>
+          <a href="/servicios/nuevo" class="btn btn-success" style="width: auto; display: inline-flex;">
+            <i class="bi bi-plus-circle"></i> Crear servicio
+          </a>
+        </div>
+      <% } else { %>
+        <% servicios.forEach(s => { %>
+          <div class="servicio-card">
+            <!-- Cabecera -->
+            <div class="card-header">
+              <span class="card-nombre"><%= s.nombre %></span>
+              <span class="card-badge <%= s.estado === 'ACTIVO' ? '' : 'inactivo' %>">
+                <%= s.estado === 'ACTIVO' ? '● Activo' : '○ Inactivo' %>
+              </span>
+            </div>
+
+            <!-- Cuerpo -->
+            <div class="card-body">
+              <div class="card-info-item">
+                <i class="bi bi-clock"></i>
+                <span class="duracion-badge"><%= s.duracion_minutos %> minutos</span>
+              </div>
+              
+              <div class="card-info-item">
+                <i class="bi bi-cash"></i>
+                <span class="precio-text">$<%= s.precio %></span>
+              </div>
+              
+              <div class="card-info-item">
+                <i class="bi bi-building"></i>
+                <span class="empresa-text"><%= s.empresas?.nombre || 'Sin empresa' %></span>
+              </div>
+            </div>
+
+            <!-- Acciones -->
+            <div class="card-footer">
+              <a href="/servicios/<%= s.servicio_id %>/editar" class="btn-card btn-warning-card">
+                <i class="bi bi-pencil"></i> Editar
+              </a>
+              <form action="/servicios/<%= s.servicio_id %>/eliminar" method="POST" style="flex: 1;">
+                <button class="btn-card btn-danger-card" 
+                  onclick="return confirm('¿Estás seguro de desactivar este servicio?')">
+                  <i class="bi bi-trash"></i> Desactivar
+                </button>
+              </form>
+            </div>
+          </div>
+        <% }) %>
+      <% } %>
+    </div>
+
+    <!-- VISTA DESKTOP: Tabla -->
+    <div class="table-container">
+      <div class="table-responsive">
+        <table class="table table-hover mb-0">
+          <thead>
+            <tr>
+              <th>Nombre</th>
+              <th>Duración</th>
+              <th>Precio</th>
+              <th>Empresa</th>
+              <th>Estado</th>
+              <th width="240">Acciones</th>
+            </tr>
+          </thead>
+          <tbody>
+            <% if (servicios.length === 0) { %>
+              <tr>
+                <td colspan="6" class="empty-state">
+                  No se encontraron servicios
+                </td>
+              </tr>
+            <% } %>
+
+            <% servicios.forEach(s => { %>
+              <tr>
+                <td>
+                  <div class="service-name"><%= s.nombre %></div>
+                </td>
+                <td>
+                  <span class="service-duration"><%= s.duracion_minutos %> min</span>
+                </td>
+                <td>
+                  <span class="service-price">$<%= s.precio %></span>
+                </td>
+                <td>
+                  <div class="service-company"><%= s.empresas?.nombre || 'Sin empresa' %></div>
+                </td>
+                <td>
+                  <span class="badge <%= s.estado === 'ACTIVO' ? 'bg-success' : 'bg-secondary' %>">
+                    <%= s.estado %>
+                  </span>
+                </td>
+                <td>
+                  <div class="actions-container">
+                    <a href="/servicios/<%= s.servicio_id %>/editar" class="btn btn-sm btn-warning">
+                      Editar
+                    </a>
+                    <form action="/servicios/<%= s.servicio_id %>/eliminar"
+                          method="POST"
+                          class="d-inline">
+                      <button class="btn btn-sm btn-danger"
+                        onclick="return confirm('¿Estás seguro de desactivar este servicio?')">
+                        Desactivar
+                      </button>
+                    </form>
+                  </div>
+                </td>
+              </tr>
+            <% }) %>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- PAGINACIÓN -->
+    <% if (totalPages > 1) { %>
+      <div class="pagination-container">
+        <nav aria-label="Paginación de servicios">
+          <ul class="pagination">
+            <% for (let i = 1; i <= totalPages; i++) { %>
+              <li class="page-item <%= i === currentPage ? 'active' : '' %>">
+                <a class="page-link"
+                  href="?page=<%= i %>&search=<%= search %>&estado=<%= estado %>&empresa_id=<%= empresa_id %>">
+                  <%= i %>
+                </a>
+              </li>
+            <% } %>
+          </ul>
+        </nav>
+      </div>
+    <% } %>
+  </div>
+
+  <script>
+    // Confirmación para desactivar
+    function confirmarDesactivar() {
+      return confirm("¿Estás seguro de que deseas desactivar este servicio?");
+    }
+
+    // Mejoras táctiles
+    document.addEventListener('DOMContentLoaded', function() {
+      const cards = document.querySelectorAll('.servicio-card');
+      cards.forEach(card => {
+        card.addEventListener('touchstart', function() {
+          this.style.backgroundColor = '#f8f9ff';
+        });
+        card.addEventListener('touchend', function() {
+          this.style.backgroundColor = 'white';
+        });
+      });
+
+      // Prevenir zoom en selects
+      const selects = document.querySelectorAll('select');
+      selects.forEach(select => {
+        select.addEventListener('touchstart', function(e) {
+          e.stopPropagation();
+        });
+      });
+    });
+  </script>
+
+</body>
+</html>

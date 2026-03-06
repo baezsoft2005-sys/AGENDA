@@ -1,0 +1,72 @@
+
+<div class="d-flex flex-column flex-md-row justify-content-between align-items-start mb-3 gap-2">
+  <h3>Bloqueos Profesionales</h3>
+  <a href="/profesional_bloqueo/nuevo" class="btn btn-primary">+ Nuevo Bloqueo</a>
+</div>
+
+<form class="row g-2 mb-3">
+  <div class="col-12 col-md-3">
+    <select name="profesional_id" class="form-select">
+      <option value="">Todos los profesionales</option>
+      <% profesionales.forEach(p => { %>
+        <option value="<%= p.profesional_id %>" <%= filters.profesional_id == p.profesional_id ? "selected" : "" %>>
+          <%= p.nombre %> <%= p.apellido %>
+        </option>
+      <% }) %>
+    </select>
+  </div>
+
+  <div class="col-12 col-md-3">
+    <input type="date" name="fecha_inicio" class="form-control" value="<%= filters.fecha_inicio || '' %>" placeholder="Desde">
+  </div>
+  <div class="col-12 col-md-3">
+    <input type="date" name="fecha_fin" class="form-control" value="<%= filters.fecha_fin || '' %>" placeholder="Hasta">
+  </div>
+
+  <div class="col-12 col-md-3">
+    <button class="btn btn-secondary w-100">Filtrar</button>
+  </div>
+</form>
+
+<div class="table-responsive">
+  <table class="table table-hover table-bordered bg-white">
+    <thead class="table-light">
+      <tr>
+        <th>Profesional</th>
+        <th>Fecha</th>
+        <th>Hora Inicio</th>
+        <th>Hora Fin</th>
+        <th>Motivo</th>
+        <th width="150">Acciones</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% bloqueos.forEach(b => { %>
+        <tr>
+          <td><%= b.profesionales.nombre %> <%= b.profesionales.apellido %></td>
+          <td><%= new Date(b.fecha).toLocaleDateString() %></td>
+          <td><%= b.hora_inicio || '-' %></td>
+          <td><%= b.hora_fin || '-' %></td>
+          <td><%= b.motivo || '-' %></td>
+          <td class="d-flex gap-1">
+            <a href="/profesional_bloqueo/<%= b.bloqueo_id %>/editar" class="btn btn-sm btn-warning flex-fill">Editar</a>
+            <form action="/profesional_bloqueo/<%= b.bloqueo_id %>/eliminar" method="POST" class="flex-fill">
+              <button onclick="return confirm('¿Eliminar bloqueo?')" class="btn btn-sm btn-danger w-100">Eliminar</button>
+            </form>
+          </td>
+        </tr>
+      <% }) %>
+    </tbody>
+  </table>
+</div>
+
+<!-- Paginación simple -->
+<nav aria-label="Page navigation">
+  <ul class="pagination justify-content-center">
+    <% for(let i=1; i<=totalPages; i++){ %>
+      <li class="page-item <%= currentPage === i ? 'active' : '' %>">
+        <a class="page-link" href="?page=<%= i %>"><%= i %></a>
+      </li>
+    <% } %>
+  </ul>
+</nav>

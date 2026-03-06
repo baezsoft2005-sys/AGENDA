@@ -1,0 +1,681 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Confirmar Reserva</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <style>
+        :root {
+            --primary-color: #6200ee;
+            --primary-light: #9d46ff;
+            --secondary-color: #03dac6;
+            --surface-color: #ffffff;
+            --background-color: #f5f5f5;
+            --text-primary: #212121;
+            --text-secondary: #666666;
+            --border-color: #e0e0e0;
+            --success-color: #4caf50;
+            --error-color: #f44336;
+            --warning-color: #ff9800;
+            --card-shadow: 0 4px 12px rgba(0,0,0,0.08);
+            --card-shadow-hover: 0 8px 24px rgba(0,0,0,0.12);
+        }
+
+        body {
+            background-color: var(--background-color);
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+            color: var(--text-primary);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 800px;
+            animation: fadeIn 0.5s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Header */
+        .header-card {
+            background: linear-gradient(135deg, var(--primary-color), var(--primary-light));
+            color: white;
+            border-radius: 24px;
+            padding: 2.5rem;
+            margin-bottom: 2rem;
+            box-shadow: var(--card-shadow);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header-card::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: var(--secondary-color);
+        }
+
+        .header-card h2 {
+            font-weight: 800;
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 1rem;
+        }
+
+        .step-indicator {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 1rem;
+            margin-top: 1.5rem;
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        .step-number {
+            background: rgba(255, 255, 255, 0.2);
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+        }
+
+        /* Error alert */
+        .alert-danger {
+            background-color: #ffebee;
+            color: var(--error-color);
+            border: none;
+            border-radius: 16px;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+            border-left: 4px solid var(--error-color);
+            box-shadow: var(--card-shadow);
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .alert-danger i {
+            font-size: 1.5rem;
+            flex-shrink: 0;
+        }
+
+        /* Confirmación card */
+        .confirmation-card {
+            background: var(--surface-color);
+            border-radius: 20px;
+            padding: 2.5rem;
+            box-shadow: var(--card-shadow);
+            border: 1px solid var(--border-color);
+            margin-bottom: 2rem;
+        }
+
+        .confirmation-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            padding-bottom: 1.5rem;
+            border-bottom: 2px solid #f0f0f0;
+        }
+
+        .confirmation-header i {
+            font-size: 2rem;
+            color: var(--primary-color);
+        }
+
+        .confirmation-header h3 {
+            color: var(--primary-color);
+            font-weight: 700;
+            margin: 0;
+            font-size: 1.75rem;
+        }
+
+        .confirmation-message {
+            color: var(--text-secondary);
+            font-size: 1.1rem;
+            line-height: 1.6;
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+
+        /* Detalles de la reserva */
+        .reserva-details {
+            background: #f8f9ff;
+            border-radius: 16px;
+            padding: 2rem;
+            border: 1px solid #e8eaff;
+        }
+
+        .details-title {
+            color: var(--primary-color);
+            font-weight: 600;
+            font-size: 1.2rem;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .details-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .detail-item {
+            background: white;
+            border-radius: 12px;
+            padding: 1.5rem;
+            border: 1px solid var(--border-color);
+            transition: all 0.3s ease;
+        }
+
+        .detail-item:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--card-shadow-hover);
+            border-color: var(--primary-color);
+        }
+
+        .detail-icon {
+            width: 48px;
+            height: 48px;
+            background: linear-gradient(135deg, var(--primary-color), var(--primary-light));
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .detail-label {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 0.3px;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+        }
+
+        .detail-value {
+            color: var(--text-primary);
+            font-size: 1.1rem;
+            font-weight: 600;
+            line-height: 1.4;
+        }
+
+        .detail-value.highlight {
+            color: var(--primary-color);
+            font-size: 1.25rem;
+        }
+
+        /* Formulario y botones */
+        .form-actions {
+            margin-top: 2.5rem;
+            padding-top: 2rem;
+            border-top: 2px solid #f0f0f0;
+        }
+
+        .btn-confirm {
+            background: linear-gradient(135deg, var(--success-color), #2e7d32);
+            color: white;
+            border: none;
+            border-radius: 14px;
+            padding: 1.25rem 2.5rem;
+            font-size: 1.1rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.75rem;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(76, 175, 80, 0.3);
+        }
+
+        .btn-confirm:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(76, 175, 80, 0.4);
+        }
+
+        .btn-confirm:active {
+            transform: translateY(-1px);
+        }
+
+        .btn-confirm i {
+            font-size: 1.3rem;
+        }
+
+        /* Cancelar link */
+        .cancel-link {
+            text-align: center;
+            margin-top: 1.5rem;
+        }
+
+        .cancel-link a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            padding: 0.75rem 1.5rem;
+            border-radius: 10px;
+        }
+
+        .cancel-link a:hover {
+            color: var(--error-color);
+            background: rgba(244, 67, 54, 0.1);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            body {
+                padding: 15px;
+            }
+
+            .header-card {
+                padding: 2rem;
+                border-radius: 20px;
+            }
+
+            .header-card h2 {
+                font-size: 2rem;
+                flex-direction: column;
+                gap: 0.5rem;
+            }
+
+            .confirmation-card {
+                padding: 2rem;
+            }
+
+            .confirmation-header h3 {
+                font-size: 1.5rem;
+            }
+
+            .details-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .detail-item {
+                padding: 1.25rem;
+            }
+
+            .btn-confirm {
+                padding: 1rem 2rem;
+                font-size: 1rem;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .header-card {
+                padding: 1.75rem;
+                border-radius: 16px;
+            }
+
+            .header-card h2 {
+                font-size: 1.75rem;
+            }
+
+            .confirmation-card {
+                padding: 1.75rem;
+            }
+
+            .confirmation-header {
+                flex-direction: column;
+                text-align: center;
+                gap: 0.75rem;
+            }
+
+            .reserva-details {
+                padding: 1.5rem;
+            }
+
+            .detail-item {
+                padding: 1rem;
+            }
+
+            .detail-icon {
+                width: 40px;
+                height: 40px;
+                font-size: 1.25rem;
+            }
+
+            .btn-confirm {
+                padding: 0.875rem 1.5rem;
+                font-size: 0.95rem;
+            }
+        }
+
+        /* Aviso de confirmación */
+        .confirmation-notice {
+            background: #e8f5e9;
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin-top: 2rem;
+            border-left: 4px solid var(--success-color);
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+        }
+
+        .confirmation-notice i {
+            color: var(--success-color);
+            font-size: 1.5rem;
+            flex-shrink: 0;
+        }
+
+        .confirmation-notice p {
+            color: #2e7d32;
+            margin: 0;
+            font-weight: 500;
+        }
+
+        /* Loading state */
+        .loading {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid rgba(255, 255, 255, 0.3);
+            border-top-color: white;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* Animación para detalles */
+        .detail-item {
+            animation: slideUp 0.5s ease-out;
+            animation-fill-mode: both;
+        }
+
+        .detail-item:nth-child(1) { animation-delay: 0.1s; }
+        .detail-item:nth-child(2) { animation-delay: 0.2s; }
+        .detail-item:nth-child(3) { animation-delay: 0.3s; }
+        .detail-item:nth-child(4) { animation-delay: 0.4s; }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container py-4">
+        <!-- Header -->
+        <div class="header-card">
+            <h2>
+                <i class="bi bi-check-circle"></i>
+                Confirmar Reserva
+            </h2>
+            <div class="step-indicator">
+                <span class="step-number">5</span>
+                <span>Paso 5: Confirmación final</span>
+            </div>
+        </div>
+
+        <!-- Error alert -->
+        <% if(error){ %>
+            <div class="alert-danger">
+                <i class="bi bi-exclamation-triangle-fill"></i>
+                <div>
+                    <strong>Error</strong>
+                    <p class="mb-0"><%= error %></p>
+                </div>
+            </div>
+        <% } %>
+
+        <!-- Confirmación card -->
+        <div class="confirmation-card">
+            <div class="confirmation-header">
+                <i class="bi bi-clipboard-check"></i>
+                <h3>Revisa tu reserva</h3>
+            </div>
+
+            <p class="confirmation-message">
+                Por favor, verifica que toda la información sea correcta antes de confirmar tu turno.
+            </p>
+
+            <!-- Detalles de la reserva -->
+            <div class="reserva-details">
+                <div class="details-title">
+                    <i class="bi bi-list-check"></i>
+                    Detalles de tu turno
+                </div>
+
+                <div class="details-grid">
+                    <!-- Servicio -->
+                    <div class="detail-item">
+                        <div class="detail-icon">
+                            <i class="bi bi-concierge-bell"></i>
+                        </div>
+                        <div class="detail-label">Servicio</div>
+                        <div class="detail-value highlight">
+                            <!-- CORRECCIÓN: Acceder a servicio.nombre dentro de reserva -->
+                            <%= reserva.servicio.nombre %>
+                        </div>
+                        <% if(reserva.servicio.duracion_minutos){ %>
+                            <small class="text-muted mt-2">
+                                <i class="bi bi-clock"></i> 
+                                Duración: <%= reserva.servicio.duracion_minutos %> minutos
+                            </small>
+                        <% } %>
+                        <% if(reserva.servicio.precio){ %>
+                            <small class="text-muted d-block mt-1">
+                                <i class="bi bi-cash"></i> 
+                                Precio: $<%= reserva.servicio.precio %>
+                            </small>
+                        <% } %>
+                    </div>
+
+                    <!-- Profesional -->
+                    <div class="detail-item">
+                        <div class="detail-icon">
+                            <i class="bi bi-person-badge"></i>
+                        </div>
+                        <div class="detail-label">Profesional</div>
+                        <div class="detail-value highlight">
+                            <!-- CORRECCIÓN: Acceder a profesional.nombre y apellido -->
+                            <%= reserva.profesional.nombre %> <%= reserva.profesional.apellido %>
+                        </div>
+                        <% if(reserva.profesional.especialidad){ %>
+                            <small class="text-muted mt-2">
+                                <i class="bi bi-star"></i> 
+                                Especialidad: <%= reserva.profesional.especialidad %>
+                            </small>
+                        <% } %>
+                    </div>
+
+                    <!-- Fecha y Hora -->
+                    <div class="detail-item">
+                        <div class="detail-icon">
+                            <i class="bi bi-calendar-event"></i>
+                        </div>
+                        <div class="detail-label">Fecha y Hora</div>
+                        <div class="detail-value highlight">
+                            <!-- CORRECCIÓN: Usar fechaFormateada -->
+                            <%= reserva.fechaFormateada %>
+                        </div>
+                        <small class="text-muted mt-2">
+                            <i class="bi bi-clock-history"></i> 
+                            Hora: <%= reserva.horaFormateada %>
+                        </small>
+                    </div>
+
+                    <!-- Cliente -->
+                    <div class="detail-item">
+                        <div class="detail-icon">
+                            <i class="bi bi-person"></i>
+                        </div>
+                        <div class="detail-label">Cliente</div>
+                        <div class="detail-value">
+                            <!-- CORRECCIÓN: Acceder a cliente.nombre y apellido -->
+                            <%= reserva.cliente.nombre %> <%= reserva.cliente.apellido %>
+                        </div>
+                        <% if(reserva.cliente.telefono){ %>
+                            <small class="text-muted mt-2">
+                                <i class="bi bi-telephone"></i> 
+                                Teléfono: <%= reserva.cliente.telefono %>
+                            </small>
+                        <% } %>
+                        <% if(reserva.cliente.email){ %>
+                            <small class="text-muted d-block mt-1">
+                                <i class="bi bi-envelope"></i> 
+                                Email: <%= reserva.cliente.email %>
+                            </small>
+                        <% } %>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Observaciones -->
+            <% if(reserva.observaciones){ %>
+                <div class="confirmation-notice mt-3">
+                    <i class="bi bi-chat-text"></i>
+                    <p><strong>Observaciones:</strong> <%= reserva.observaciones %></p>
+                </div>
+            <% } %>
+
+            <!-- Aviso de confirmación -->
+            <div class="confirmation-notice">
+                <i class="bi bi-info-circle-fill"></i>
+                <p>
+                    Al confirmar, seras redirigido a Whatsapp para finalizar tu reserva. Asegúrate de tener la aplicación instalada y configurada en tu dispositivo.
+                </p>
+            </div>
+
+            <!-- Formulario de confirmación -->
+            <form action="/reservas/<%= reserva.empresaRuta %>/confirmar" method="POST" id="confirmForm">
+                <div class="form-actions">
+                    <button type="submit" class="btn-confirm" id="confirmBtn">
+                        <i class="bi bi-check-lg"></i>
+                        <span>Confirmar Reserva</span>
+                    </button>
+                    
+                    <div class="cancel-link">
+                        <a href="/reservas/<%= reserva.empresaRuta %>/cliente">
+                            <i class="bi bi-arrow-left"></i>
+                            Volver a datos personales
+                        </a>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const confirmForm = document.getElementById('confirmForm');
+            const confirmBtn = document.getElementById('confirmBtn');
+            
+            // Manejar envío del formulario
+            confirmForm.addEventListener('submit', function(e) {
+                if (!confirm('¿Estás seguro de confirmar esta reserva?')) {
+                    e.preventDefault();
+                    return;
+                }
+                
+                // Mostrar estado de carga
+                const originalHtml = confirmBtn.innerHTML;
+                confirmBtn.innerHTML = `
+                    <div class="loading"></div>
+                    <span>Procesando...</span>
+                `;
+                confirmBtn.disabled = true;
+                
+                // Restaurar después de 5 segundos (por si hay error)
+                setTimeout(() => {
+                    confirmBtn.innerHTML = originalHtml;
+                    confirmBtn.disabled = false;
+                }, 5000);
+            });
+            
+            // Agregar efecto de impresión a los detalles
+            const detailItems = document.querySelectorAll('.detail-item');
+            detailItems.forEach((item, index) => {
+                item.style.animationDelay = `${index * 0.1}s`;
+            });
+            
+            // Scroll suave al cargar
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+        
+// SOBRESCRIBIR EL CONFIRM NATIVO - UNA VEZ EN TODO EL SITIO
+window.confirm = function(mensaje) {
+  // Aquí puedes personalizar lo que quieras hacer
+  // Por ahora, simplemente mostramos el mensaje en consola
+  // y retornamos true automáticamente (o false si quieres cancelar)
+  
+  console.log('Confirmación interceptada:', mensaje);
+  
+  // Opción 1: Auto-aceptar todos los confirms
+  // return true;
+  
+  // Opción 2: Auto-rechazar todos los confirms  
+  // return false;
+  
+  // Opción 3: Mostrar alert personalizado (si quieres)
+  alert('⚠️ ' + mensaje + '\n\n(Confirmación automática)');
+  return true;
+  
+  // Opción 4: Usar SweetAlert2 si ya lo tienes (comentado)
+  /*
+  Swal.fire({
+    title: 'Confirmación',
+    text: mensaje,
+    icon: 'question',
+    showCancelButton: true,
+    confirmButtonText: 'Sí',
+    cancelButtonText: 'No'
+  }).then((result) => {
+    if (result.isConfirmed) {
+      // Aquí necesitas manejar la promesa, es más complejo
+    }
+  });
+  return false; // Esto evita el comportamiento original
+  */
+}
+    </script>
+</body>
+</html>

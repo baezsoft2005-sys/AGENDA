@@ -1,0 +1,684 @@
+<style>
+  :root {
+    --primary-color: #6200ee;
+    --primary-light: #9d46ff;
+    --secondary-color: #03dac6;
+    --surface-color: #ffffff;
+    --background-color: #f5f5f5;
+    --text-primary: #212121;
+    --text-secondary: #666666;
+    --border-color: #e0e0e0;
+    --success-color: #4caf50;
+    --warning-color: #ff9800;
+    --error-color: #f44336;
+    --info-color: #2196f3;
+    --card-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    --card-shadow-hover: 0 4px 16px rgba(0,0,0,0.12);
+  }
+
+  /* Contenedor principal - Optimizado móvil */
+  .clientes-container {
+    background: var(--surface-color);
+    border-radius: 24px 24px 20px 20px;
+    padding: 1.25rem 1rem;
+    box-shadow: var(--card-shadow);
+    border: 1px solid var(--border-color);
+    margin-bottom: 1rem;
+  }
+
+  /* Header con título y botón nuevo */
+  .header-section {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+    padding-bottom: 1rem;
+    border-bottom: 2px solid #f0f0f0;
+  }
+
+  @media (min-width: 768px) {
+    .header-section {
+      flex-direction: row;
+      justify-content: space-between;
+      align-items: center;
+    }
+  }
+
+  h3 {
+    color: var(--primary-color);
+    font-weight: 800;
+    font-size: 1.8rem;
+    margin: 0;
+    position: relative;
+    display: inline-block;
+  }
+
+  h3:after {
+    content: '';
+    position: absolute;
+    bottom: -5px;
+    left: 0;
+    width: 40px;
+    height: 3px;
+    background: var(--primary-light);
+    border-radius: 3px;
+  }
+
+  /* Botón nuevo - Estilo flotante en móvil */
+  .btn-primary {
+    background: linear-gradient(135deg, var(--primary-color), var(--primary-light));
+    border: none;
+    border-radius: 30px;
+    padding: 0.875rem 1.5rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    font-size: 0.9rem;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    box-shadow: 0 4px 12px rgba(98, 0, 238, 0.25);
+    color: white;
+    text-decoration: none;
+    width: 100%;
+  }
+
+  .btn-primary i {
+    font-size: 1.2rem;
+  }
+
+  .btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(98, 0, 238, 0.35);
+  }
+
+  /* Filtros - Modo móvil */
+  .filters-card {
+    background: #f8f9ff;
+    border-radius: 20px;
+    padding: 1.25rem 1rem;
+    margin-bottom: 1.5rem;
+    border: 1px solid #e8eaff;
+  }
+
+  .filters-card .row {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .form-label {
+    font-weight: 600;
+    color: var(--text-secondary);
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+    margin-bottom: 0.35rem;
+    display: block;
+  }
+
+  .form-control, .form-select {
+    border: 2px solid var(--border-color);
+    border-radius: 16px;
+    padding: 0.875rem 1.25rem;
+    font-size: 1rem;
+    transition: all 0.2s ease;
+    background-color: white;
+    width: 100%;
+    -webkit-appearance: none;
+    appearance: none;
+  }
+
+  .form-control:focus, .form-select:focus {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 3px rgba(98, 0, 238, 0.1);
+    outline: none;
+  }
+
+  .btn-secondary {
+    background: var(--text-secondary);
+    color: white;
+    border: none;
+    border-radius: 30px;
+    padding: 0.875rem 1.5rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    font-size: 0.9rem;
+    transition: all 0.2s ease;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    margin-top: 0.5rem;
+  }
+
+  .btn-secondary:hover {
+    background: #555;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+  }
+
+  /* Vista móvil: Cards en lugar de tabla */
+  .clientes-cards {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .cliente-card {
+    background: white;
+    border-radius: 20px;
+    padding: 1.25rem;
+    box-shadow: var(--card-shadow);
+    border: 1px solid var(--border-color);
+    transition: all 0.2s ease;
+    animation: slideIn 0.3s ease-out;
+  }
+
+  @keyframes slideIn {
+    from {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .cliente-card:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--card-shadow-hover);
+    border-color: var(--primary-light);
+  }
+
+  .card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 1rem;
+    padding-bottom: 0.75rem;
+    border-bottom: 1px dashed var(--border-color);
+  }
+
+  .card-nombre {
+    font-weight: 800;
+    font-size: 1.25rem;
+    color: var(--primary-color);
+    line-height: 1.3;
+  }
+
+  .card-apellido {
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+    margin-top: 0.1rem;
+  }
+
+  .card-badge {
+    padding: 0.35rem 0.75rem;
+    border-radius: 30px;
+    font-size: 0.7rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+    background: var(--success-color);
+    color: white;
+  }
+
+  .card-badge.inactivo {
+    background: var(--text-secondary);
+  }
+
+  .card-body {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    margin-bottom: 1.25rem;
+  }
+
+  .card-info-item {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-size: 0.95rem;
+  }
+
+  .card-info-item i {
+    width: 22px;
+    color: var(--primary-color);
+    font-size: 1.1rem;
+  }
+
+  .card-info-item strong {
+    color: var(--text-secondary);
+    font-weight: 600;
+    margin-right: 0.25rem;
+  }
+
+  .card-footer {
+    display: flex;
+    gap: 0.5rem;
+    margin-top: 0.5rem;
+    padding-top: 0.75rem;
+    border-top: 1px solid var(--border-color);
+  }
+
+  .card-footer .btn {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.35rem;
+    padding: 0.6rem;
+    font-size: 0.8rem;
+    font-weight: 600;
+    border-radius: 30px;
+    text-decoration: none;
+    border: 1.5px solid transparent;
+    transition: all 0.2s ease;
+  }
+
+  .card-footer .btn i {
+    font-size: 0.9rem;
+  }
+
+  .btn-info-card {
+    background: #e3f2fd;
+    color: #0d47a1;
+    border-color: #90caf9;
+  }
+
+  .btn-warning-card {
+    background: #fff3e0;
+    color: #e65100;
+    border-color: #ffb74d;
+  }
+
+  .btn-danger-card {
+    background: #ffebee;
+    color: #b71c1c;
+    border-color: #ef9a9a;
+  }
+
+  .btn-info-card:hover, .btn-warning-card:hover, .btn-danger-card:hover {
+    transform: translateY(-1px);
+    filter: brightness(0.95);
+  }
+
+  /* Tabla para desktop */
+  .table-container {
+    display: none;
+    background: white;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: var(--card-shadow);
+    border: 1px solid var(--border-color);
+    margin-bottom: 2rem;
+  }
+
+  /* Paginación móvil */
+  .pagination-container {
+    background: var(--surface-color);
+    border-radius: 20px;
+    padding: 1.25rem 1rem;
+    box-shadow: var(--card-shadow);
+    border: 1px solid var(--border-color);
+    margin-top: 1.5rem;
+  }
+
+  .pagination {
+    margin-bottom: 0;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+  }
+
+  .page-item .page-link {
+    border: none;
+    color: var(--text-secondary);
+    padding: 0.6rem 1rem;
+    margin: 0;
+    border-radius: 30px !important;
+    transition: all 0.2s ease;
+    font-weight: 600;
+    font-size: 0.9rem;
+    min-width: 40px;
+    text-align: center;
+    border: 1.5px solid transparent;
+  }
+
+  .page-item.active .page-link {
+    background: linear-gradient(135deg, var(--primary-color), var(--primary-light));
+    color: white;
+    box-shadow: 0 4px 12px rgba(98, 0, 238, 0.25);
+  }
+
+  .page-item:not(.active) .page-link:hover {
+    background-color: #f0f0f0;
+    border-color: var(--border-color);
+  }
+
+  /* Estados vacíos */
+  .empty-state {
+    text-align: center;
+    padding: 3rem 1rem;
+    background: #fafafa;
+    border-radius: 20px;
+    border: 2px dashed var(--border-color);
+  }
+
+  .empty-state i {
+    font-size: 3rem;
+    color: #bdbdbd;
+    margin-bottom: 1rem;
+  }
+
+  .empty-state p {
+    color: var(--text-secondary);
+    font-size: 1rem;
+    margin-bottom: 1.5rem;
+  }
+
+  /* Mostrar cards en móvil, tabla en desktop */
+  @media (max-width: 767px) {
+    .clientes-cards {
+      display: flex;
+    }
+    .table-container {
+      display: none;
+    }
+  }
+
+  @media (min-width: 768px) {
+    .clientes-container {
+      padding: 2rem;
+    }
+
+    .btn-primary {
+      width: auto;
+      min-width: 180px;
+    }
+
+    .filters-card .row {
+      flex-direction: row;
+      align-items: flex-end;
+    }
+
+    .filters-card .col-md-5,
+    .filters-card .col-md-3,
+    .filters-card .col-md-2 {
+      flex: 1;
+    }
+
+    .btn-secondary {
+      margin-top: 0;
+    }
+
+    .clientes-cards {
+      display: none;
+    }
+
+    .table-container {
+      display: block;
+    }
+
+    h3:after {
+      width: 60px;
+    }
+  }
+
+  /* Ajustes finos para móviles pequeños */
+  @media (max-width: 380px) {
+    .card-footer {
+      flex-direction: column;
+    }
+
+    .card-footer .btn {
+      width: 100%;
+    }
+
+    .card-header {
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .card-badge {
+      align-self: flex-start;
+    }
+  }
+
+  /* Iconos para móvil */
+  .mobile-only {
+    display: inline-block;
+  }
+
+  .desktop-only {
+    display: none;
+  }
+
+  @media (min-width: 768px) {
+    .mobile-only {
+      display: none;
+    }
+    .desktop-only {
+      display: inline-block;
+    }
+  }
+</style>
+
+<div class="clientes-container">
+  <!-- Header con título y botón nuevo -->
+  <div class="header-section">
+    <h3>
+      <i class="bi bi-people-fill mobile-only"></i> Clientes
+    </h3>
+    <a href="/clientes/nuevo" class="btn btn-primary">
+      <i class="bi bi-plus-circle"></i>
+      <span>Nuevo Cliente</span>
+    </a>
+  </div>
+
+  <!-- Filtros -->
+  <div class="filters-card">
+    <form class="row g-3 align-items-end">
+      <div class="col-12 col-md-5">
+        <label class="form-label">
+          <i class="bi bi-search"></i> Buscar cliente
+        </label>
+        <input type="text" name="search" class="form-control"
+          placeholder="Nombre, email o teléfono"
+          value="<%= search %>">
+      </div>
+
+      <div class="col-12 col-md-3">
+        <label class="form-label">
+          <i class="bi bi-filter"></i> Estado
+        </label>
+        <select name="estado" class="form-select">
+          <option value="">Todos los estados</option>
+          <option value="ACTIVO" <%= estado === "ACTIVO" ? "selected" : "" %>>Activo</option>
+          <option value="INACTIVO" <%= estado === "INACTIVO" ? "selected" : "" %>>Inactivo</option>
+        </select>
+      </div>
+
+      <div class="col-12 col-md-2">
+        <button class="btn btn-secondary">
+          <i class="bi bi-funnel"></i> Filtrar
+        </button>
+      </div>
+    </form>
+  </div>
+
+  <!-- VISTA MÓVIL: Cards de clientes -->
+  <div class="clientes-cards">
+    <% if (clientes.length === 0) { %>
+      <div class="empty-state">
+        <i class="bi bi-person-x"></i>
+        <p>No se encontraron clientes</p>
+        <a href="/clientes/nuevo" class="btn btn-primary" style="width: auto; display: inline-flex;">
+          <i class="bi bi-plus-circle"></i> Crear cliente
+        </a>
+      </div>
+    <% } else { %>
+      <% clientes.forEach(c => { %>
+        <div class="cliente-card">
+          <!-- Cabecera de la card -->
+          <div class="card-header">
+            <div>
+              <div class="card-nombre">
+                <%= c.nombre %> <%= c.apellido ? c.apellido.split(' ')[0] : '' %>
+              </div>
+              <% if (c.apellido && c.apellido.includes(' ')) { %>
+                <div class="card-apellido">
+                  <%= c.apellido.split(' ').slice(1).join(' ') %>
+                </div>
+              <% } %>
+            </div>
+            <span class="card-badge <%= c.estado === 'ACTIVO' ? '' : 'inactivo' %>">
+              <%= c.estado === 'ACTIVO' ? '● Activo' : '○ Inactivo' %>
+            </span>
+          </div>
+
+          <!-- Cuerpo con información -->
+          <div class="card-body">
+            <% if (c.telefono) { %>
+              <div class="card-info-item">
+                <i class="bi bi-telephone"></i>
+                <span><strong>Tel:</strong> <%= c.telefono %></span>
+              </div>
+            <% } %>
+            
+            <div class="card-info-item">
+              <i class="bi bi-envelope"></i>
+              <span><strong>Email:</strong> <%= c.email.length > 25 ? c.email.substring(0, 22) + '...' : c.email %></span>
+            </div>
+            
+            <div class="card-info-item">
+              <i class="bi bi-calendar"></i>
+              <span><strong>Registro:</strong> <%= new Date(c.creado_en).toLocaleDateString('es-ES', { 
+                day: '2-digit', 
+                month: '2-digit', 
+                year: 'numeric' 
+              }) %></span>
+            </div>
+          </div>
+
+          <!-- Acciones -->
+          <div class="card-footer">
+            <a href="/clientes/<%= c.cliente_id %>" class="btn btn-info-card">
+              <i class="bi bi-eye"></i> Ver
+            </a>
+            <a href="/clientes/<%= c.cliente_id %>/editar" class="btn btn-warning-card">
+              <i class="bi bi-pencil"></i> Editar
+            </a>
+            <form action="/clientes/<%= c.cliente_id %>/eliminar" method="POST" style="flex: 1;">
+              <button onclick="return confirmarEliminar()" class="btn btn-danger-card">
+                <i class="bi bi-trash"></i> Eliminar
+              </button>
+            </form>
+          </div>
+        </div>
+      <% }) %>
+    <% } %>
+  </div>
+
+  <!-- VISTA DESKTOP: Tabla -->
+  <div class="table-container">
+    <div class="table-responsive">
+      <table class="table table-hover mb-0">
+        <thead>
+          <tr>
+            <th>Nombre</th>
+            <th>Apellido</th>
+            <th>Teléfono</th>
+            <th>Email</th>
+            <th>Estado</th>
+            <th>Creado</th>
+            <th width="260">Acciones</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% clientes.forEach(c => { %>
+            <tr>
+              <td><strong><%= c.nombre %></strong></td>
+              <td><%= c.apellido %></td>
+              <td><%= c.telefono || "<span class='text-muted'>-</span>" %></td>
+              <td><%= c.email %></td>
+              <td>
+                <span class="badge <%= c.estado === 'ACTIVO' ? 'bg-success' : 'bg-secondary' %>">
+                  <%= c.estado %>
+                </span>
+              </td>
+              <td class="fecha-estilizada"><%= new Date(c.creado_en).toLocaleDateString('es-ES', { 
+                day: '2-digit', 
+                month: '2-digit', 
+                year: 'numeric' 
+              }) %></td>
+              <td>
+                <div class="acciones-container">
+                  <a href="/clientes/<%= c.cliente_id %>" class="btn btn-sm btn-info">Ver</a>
+                  <a href="/clientes/<%= c.cliente_id %>/editar" class="btn btn-sm btn-warning">Editar</a>
+                  <form action="/clientes/<%= c.cliente_id %>/eliminar" method="POST" class="d-inline">
+                    <button onclick="return confirmarEliminar()" 
+                            class="btn btn-sm btn-danger w-100">
+                      Eliminar
+                    </button>
+                  </form>
+                </div>
+              </td>
+            </tr>
+          <% }) %>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Paginación -->
+  <div class="pagination-container">
+    <nav aria-label="Paginación">
+      <ul class="pagination flex-wrap">
+        <% for (let i = 1; i <= totalPages; i++) { %>
+          <li class="page-item <%= i === currentPage ? 'active' : '' %>">
+            <a class="page-link"
+               href="?page=<%= i %>&search=<%= search %>&estado=<%= estado %>">
+              <%= i %>
+            </a>
+          </li>
+        <% } %>
+      </ul>
+    </nav>
+  </div>
+</div>
+
+<script>
+function confirmarEliminar() {
+  return confirm("¿Estás seguro de que deseas eliminar este cliente? Esta acción no se puede deshacer.");
+}
+
+// Mejoras táctiles para móvil
+document.addEventListener('DOMContentLoaded', function() {
+  // Feedback táctil para cards
+  const cards = document.querySelectorAll('.cliente-card');
+  cards.forEach(card => {
+    card.addEventListener('touchstart', function() {
+      this.style.backgroundColor = '#f8f9ff';
+    });
+    card.addEventListener('touchend', function() {
+      this.style.backgroundColor = 'white';
+    });
+  });
+
+  // Prevenir zoom en selects
+  const selects = document.querySelectorAll('select');
+  selects.forEach(select => {
+    select.addEventListener('touchstart', function(e) {
+      e.stopPropagation();
+    });
+  });
+});
+</script>

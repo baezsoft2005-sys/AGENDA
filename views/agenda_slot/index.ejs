@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Gestión de turnos</title>
+
+  <style>
+    :root {
+      --primary: #2A5CAA;
+      --primary-light: #4D7EDB;
+      --primary-soft: #EAF1FB;
+      --bg: #F8FAFC;
+      --card: #FFFFFF;
+      --text: #1F2937;
+      --muted: #6B7280;
+      --border: #E5E7EB;
+      --success: #2E7D32;
+      --error: #C62828;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 40px auto;
+      padding: 0 20px;
+    }
+
+    h1 {
+      margin-bottom: 20px;
+      font-size: 22px;
+      font-weight: 600;
+    }
+
+    .card {
+      background: var(--card);
+      border-radius: 16px;
+      padding: 24px;
+      margin-bottom: 24px;
+      box-shadow: 0 6px 18px rgba(0,0,0,.06);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 16px;
+    }
+
+    label {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    input, select {
+      padding: 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      font-size: 14px;
+    }
+
+    input:focus, select:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(42,92,170,.15);
+    }
+
+    .actions {
+      display: flex;
+      gap: 12px;
+      justify-content: flex-end;
+      margin-top: 20px;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: white;
+      border: none;
+      padding: 10px 18px;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+
+    .btn-primary:hover { background: var(--primary-light); }
+
+    .btn-secondary {
+      background: white;
+      border: 1px solid var(--border);
+      padding: 10px 18px;
+      border-radius: 10px;
+      text-decoration: none;
+      color: var(--text);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    th {
+      text-align: left;
+      font-size: 13px;
+      color: var(--muted);
+      padding-bottom: 10px;
+    }
+
+    td {
+      padding: 14px 0;
+      border-top: 1px solid var(--border);
+    }
+
+    tr:hover {
+      background: var(--primary-soft);
+    }
+
+    .chip {
+      padding: 4px 10px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 500;
+    }
+
+    .chip.success {
+      background: #E8F5E9;
+      color: var(--success);
+    }
+
+    .chip.muted {
+      background: #ECEFF1;
+      color: var(--muted);
+    }
+
+    .icon-btn {
+      border: none;
+      background: none;
+      cursor: pointer;
+      font-size: 16px;
+    }
+
+    @media (max-width: 768px) {
+      table { display: block; overflow-x: auto; }
+    }
+  </style>
+</head>
+
+<body>
+<div class="container">
+
+  <h1>Gestión de turnos</h1>
+
+  <!-- FILTROS -->
+  <div class="card">
+    <form method="get">
+      <div class="grid">
+
+        <div>
+          <label>Profesional</label>
+          <select name="profesional_id">
+            <option value="">Todos</option>
+            <% profesionales.forEach(p => { %>
+              <option value="<%= p.profesional_id %>" <%= filters.profesional_id == p.profesional_id ? 'selected' : '' %>>
+                <%= p.nombre %> <%= p.apellido %>
+              </option>
+            <% }) %>
+          </select>
+        </div>
+
+        <div>
+          <label>Fecha inicio</label>
+          <input type="date" name="fecha_inicio" value="<%= filters.fecha_inicio || '' %>">
+        </div>
+
+        <div>
+          <label>Fecha fin</label>
+          <input type="date" name="fecha_fin" value="<%= filters.fecha_fin || '' %>">
+        </div>
+
+        <div>
+          <label>Disponible</label>
+          <select name="disponible">
+            <option value="">Todos</option>
+            <option value="true" <%= filters.disponible === 'true' ? 'selected' : '' %>>Disponible</option>
+            <option value="false" <%= filters.disponible === 'false' ? 'selected' : '' %>>No disponible</option>
+          </select>
+        </div>
+
+      </div>
+
+      <div class="actions">
+        <button class="btn-primary">Filtrar</button>
+        <a href="/agenda_slot/create" class="btn-secondary">Crear turno</a>
+      </div>
+    </form>
+  </div>
+
+  <!-- TABLA -->
+  <div class="card">
+    <table>
+      <thead>
+        <tr>
+          <th>Profesional</th>
+          <th>Fecha</th>
+          <th>Horario</th>
+          <th>Estado</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+        <% slots.forEach(s => { %>
+          <tr>
+            <td><%= s.profesionales.nombre %> <%= s.profesionales.apellido %></td>
+            <td><%= s.fecha %></td>
+            <td><%= s.hora_inicio %> - <%= s.hora_fin %></td>
+            <td>
+              <span class="chip <%= s.disponible ? 'success' : 'muted' %>">
+                <%= s.disponible ? 'Disponible' : 'No disponible' %>
+              </span>
+            </td>
+            <td>
+              <a href="/agenda_slot/edit/<%= s.slot_id %>">✏️</a>
+              <form action="/agenda_slot/delete/<%= s.slot_id %>" method="post" style="display:inline">
+                <button class="icon-btn">🗑</button>
+              </form>
+            </td>
+          </tr>
+        <% }) %>
+      </tbody>
+    </table>
+  </div>
+
+</div>
+</body>
+</html>

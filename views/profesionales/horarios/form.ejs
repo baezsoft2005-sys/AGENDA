@@ -1,0 +1,797 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= horario ? 'Editar Horario' : 'Nuevo Horario' %> · TurnosPro</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <style>
+        :root {
+            --primary-color: #6200ee;
+            --primary-light: #9d46ff;
+            --secondary-color: #03dac6;
+            --surface-color: #ffffff;
+            --background-color: #f5f5f5;
+            --text-primary: #212121;
+            --text-secondary: #666666;
+            --border-color: #e0e0e0;
+            --success-color: #4caf50;
+            --error-color: #f44336;
+            --warning-color: #ff9800;
+            --info-color: #2196f3;
+            --card-shadow: 0 4px 12px rgba(0,0,0,0.08);
+            --card-shadow-hover: 0 8px 24px rgba(0,0,0,0.12);
+        }
+
+        body {
+            background-color: var(--background-color);
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+            color: var(--text-primary);
+            min-height: 100vh;
+            padding: 2rem 0;
+        }
+
+        .container {
+            max-width: 900px;
+            animation: fadeIn 0.5s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Header */
+        .page-header {
+            background: linear-gradient(135deg, var(--primary-color), var(--primary-light));
+            color: white;
+            border-radius: 20px;
+            padding: 2rem 2.5rem;
+            margin-bottom: 2rem;
+            box-shadow: var(--card-shadow);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .page-header::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: var(--secondary-color);
+        }
+
+        .page-header h1 {
+            font-weight: 800;
+            font-size: 2.2rem;
+            margin: 0;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .page-header i {
+            font-size: 2rem;
+            background: rgba(255, 255, 255, 0.2);
+            width: 50px;
+            height: 50px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .page-header p {
+            margin: 0.5rem 0 0 0;
+            opacity: 0.9;
+            font-size: 1rem;
+        }
+
+        /* Form Card */
+        .form-card {
+            background: var(--surface-color);
+            border-radius: 20px;
+            padding: 2.5rem;
+            box-shadow: var(--card-shadow);
+            border: 1px solid var(--border-color);
+        }
+
+        /* Alertas de error */
+        .alert-danger {
+            background-color: #ffebee;
+            color: var(--error-color);
+            border: none;
+            border-radius: 16px;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+            border-left: 4px solid var(--error-color);
+            box-shadow: var(--card-shadow);
+        }
+
+        .alert-danger ul {
+            margin-bottom: 0;
+            padding-left: 1.5rem;
+        }
+
+        .alert-danger li {
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+        }
+
+        .alert-danger li:last-child {
+            margin-bottom: 0;
+        }
+
+        /* Labels */
+        .form-label {
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 0.75rem;
+            display: block;
+            font-size: 0.95rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .form-label i {
+            color: var(--primary-color);
+            margin-right: 0.5rem;
+        }
+
+        /* Inputs y selects */
+        .form-control, .form-select {
+            border: 2px solid var(--border-color);
+            border-radius: 14px;
+            padding: 1rem 1.25rem;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            background-color: white;
+            color: var(--text-primary);
+        }
+
+        .form-control:focus, .form-select:focus {
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 4px rgba(98, 0, 238, 0.1);
+            outline: none;
+        }
+
+        .form-control:disabled, .form-select:disabled {
+            background-color: #f5f5f5;
+            cursor: not-allowed;
+        }
+
+        /* Select múltiple */
+        select[multiple] {
+            min-height: 250px;
+            padding: 0.5rem;
+        }
+
+        select[multiple] option {
+            padding: 0.75rem 1rem;
+            border-radius: 8px;
+            margin: 2px 0;
+        }
+
+        select[multiple] option:checked {
+            background: linear-gradient(135deg, var(--primary-color), var(--primary-light));
+            color: white;
+        }
+
+        /* Card de horas */
+        .hours-card {
+            background: #f8f9ff;
+            border: 2px solid #e8eaff;
+            border-radius: 16px;
+            overflow: hidden;
+        }
+
+        .hours-card .card-header {
+            background: linear-gradient(135deg, #f0f2ff 0%, #e8eaff 100%);
+            padding: 1.25rem 1.5rem;
+            border-bottom: 1px solid #d0d4ff;
+        }
+
+        .hours-card .card-header h5 {
+            color: var(--primary-color);
+            font-weight: 700;
+            margin: 0;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .hours-card .card-body {
+            padding: 1.5rem;
+        }
+
+        /* Grid de horas */
+        .hours-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+            gap: 0.75rem;
+        }
+
+        .hour-item {
+            background: white;
+            border: 2px solid var(--border-color);
+            border-radius: 12px;
+            transition: all 0.3s ease;
+        }
+
+        .hour-item:hover {
+            border-color: var(--primary-color);
+            transform: translateY(-2px);
+            box-shadow: var(--card-shadow-hover);
+        }
+
+        .hour-item .form-check {
+            padding: 0.75rem 1rem;
+            margin: 0;
+            cursor: pointer;
+        }
+
+        .hour-item .form-check-input {
+            width: 1.2rem;
+            height: 1.2rem;
+            margin-top: 0.15rem;
+            border: 2px solid var(--border-color);
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        .hour-item .form-check-input:checked {
+            background-color: var(--primary-color);
+            border-color: var(--primary-color);
+        }
+
+        .hour-item .form-check-input:focus {
+            box-shadow: 0 0 0 3px rgba(98, 0, 238, 0.1);
+        }
+
+        .hour-item .form-check-label {
+            font-weight: 500;
+            color: var(--text-primary);
+            margin-left: 0.5rem;
+            cursor: pointer;
+            font-size: 0.95rem;
+        }
+
+        .hour-item.selected {
+            background: linear-gradient(135deg, #f0f2ff, #e8eaff);
+            border-color: var(--primary-color);
+        }
+
+        /* Botones rápidos */
+        .quick-buttons {
+            display: flex;
+            gap: 0.75rem;
+            flex-wrap: wrap;
+            margin-top: 1.5rem;
+        }
+
+        .btn-quick {
+            background: white;
+            border: 2px solid var(--border-color);
+            border-radius: 10px;
+            padding: 0.75rem 1.25rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .btn-quick:hover {
+            border-color: var(--primary-color);
+            color: var(--primary-color);
+            transform: translateY(-2px);
+        }
+
+        .btn-quick i {
+            font-size: 1rem;
+        }
+
+        /* Vista previa */
+        .preview-alert {
+            background: linear-gradient(135deg, #e3f2fd, #bbdefb);
+            border: none;
+            border-radius: 12px;
+            padding: 1.25rem;
+            margin-top: 1.5rem;
+            border-left: 4px solid var(--info-color);
+        }
+
+        .preview-alert strong {
+            color: var(--info-color);
+            display: block;
+            margin-bottom: 0.5rem;
+            font-size: 1rem;
+        }
+
+        .preview-alert span {
+            color: var(--text-primary);
+            font-weight: 500;
+            line-height: 1.5;
+        }
+
+        /* Botones principales */
+        .form-actions {
+            display: flex;
+            gap: 1rem;
+            margin-top: 2.5rem;
+            padding-top: 2rem;
+            border-top: 2px solid #f0f0f0;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary-color), var(--primary-light));
+            color: white;
+            border: none;
+            border-radius: 14px;
+            padding: 1rem 2.5rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.75rem;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(98, 0, 238, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(98, 0, 238, 0.4);
+        }
+
+        .btn-primary i {
+            font-size: 1.2rem;
+        }
+
+        .btn-secondary {
+            background: var(--text-secondary);
+            color: white;
+            border: none;
+            border-radius: 14px;
+            padding: 1rem 2.5rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.75rem;
+            transition: all 0.3s ease;
+            text-decoration: none;
+        }
+
+        .btn-secondary:hover {
+            background: #555;
+            transform: translateY(-3px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+        }
+
+        /* Help text */
+        .help-text {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            margin-top: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .help-text i {
+            color: var(--primary-color);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            body {
+                padding: 1rem 0;
+            }
+
+            .page-header {
+                padding: 1.5rem;
+            }
+
+            .page-header h1 {
+                font-size: 1.8rem;
+            }
+
+            .form-card {
+                padding: 1.5rem;
+            }
+
+            .hours-grid {
+                grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+            }
+
+            .form-actions {
+                flex-direction: column;
+            }
+
+            .btn-primary, .btn-secondary {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .page-header {
+                padding: 1.25rem;
+            }
+
+            .page-header h1 {
+                font-size: 1.5rem;
+            }
+
+            .form-card {
+                padding: 1.25rem;
+            }
+
+            .hours-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .quick-buttons {
+                flex-direction: column;
+            }
+
+            .btn-quick {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+
+        /* Loading state */
+        .loading {
+            display: inline-block;
+            width: 18px;
+            height: 18px;
+            border: 3px solid rgba(255, 255, 255, 0.3);
+            border-top-color: white;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="page-header">
+            <h1>
+                <i class="bi bi-clock-history"></i>
+                <%= horario ? 'Editar Horario' : 'Nuevo Horario' %>
+            </h1>
+            <p><%= horario ? 'Modifica los datos del horario seleccionado' : 'Configura los horarios de atención del profesional' %></p>
+        </div>
+
+        <!-- Form Card -->
+        <div class="form-card">
+            <% if(errors && errors.length > 0) { %>
+                <div class="alert-danger">
+                    <i class="bi bi-exclamation-triangle-fill mb-2" style="font-size: 1.5rem;"></i>
+                    <ul>
+                        <% errors.forEach(e => { %>
+                            <li><%= e %></li>
+                        <% }) %>
+                    </ul>
+                </div>
+            <% } %>
+
+            <form method="POST" action="<%= horario ? '/profesional_horario/edit/' + horario.horario_id : '/profesional_horario/create' %>">
+                <!-- Profesional -->
+                <div class="mb-4">
+                    <label class="form-label">
+                        <i class="bi bi-person-badge"></i>
+                        Profesional
+                    </label>
+                    <select name="profesional_id" class="form-select" required <%= isProfesional ? 'disabled' : '' %>>
+                        <option value="">Seleccione un profesional</option>
+                        <% profesionales.forEach(p => { %>
+                            <option value="<%= p.profesional_id %>" <%= horario && horario.profesional_id == p.profesional_id ? 'selected' : '' %>>
+                                <%= p.nombre %> <%= p.apellido %>
+                                <% if(p.empresas && p.empresas.nombre) { %> — <%= p.empresas.nombre %><% } %>
+                            </option>
+                        <% }) %>
+                    </select>
+                    <% if(isProfesional) { %>
+                        <input type="hidden" name="profesional_id" value="<%= profesionales[0]?.profesional_id %>">
+                        <div class="help-text">
+                            <i class="bi bi-info-circle"></i>
+                            <span>Tu horario está asociado a tu perfil automáticamente</span>
+                        </div>
+                    <% } %>
+                </div>
+
+                <!-- Día de la semana -->
+                <div class="mb-4">
+                    <label class="form-label">
+                        <i class="bi bi-calendar-week"></i>
+                        Día de la semana
+                    </label>
+                    <select name="dia_semana" class="form-select" required <%= horario ? '' : 'multiple size="7"' %>>
+                        <% diasSemana.forEach((d, idx) => { %>
+                            <option value="<%= idx+1 %>" 
+                                <%= horario && horario.dia_semana == idx+1 ? 'selected' : '' %>
+                                <%= !horario && idx < 5 ? 'selected' : '' %>>
+                                <%= d %>
+                            </option>
+                        <% }) %>
+                    </select>
+                    <% if(!horario) { %>
+                        <div class="help-text">
+                            <i class="bi bi-info-circle"></i>
+                            <span>Puede seleccionar múltiples días presionando Ctrl (Windows) o Cmd (Mac)</span>
+                        </div>
+                    <% } %>
+                </div>
+
+                <% if(horario) { %>
+                    <!-- MODO EDICIÓN: Formulario tradicional -->
+                    <div class="row mb-4">
+                        <div class="col-md-6">
+                            <label class="form-label">
+                                <i class="bi bi-clock"></i>
+                                Hora inicio
+                            </label>
+                            <input type="time" name="hora_inicio" class="form-control" value="<%= horario.hora_inicio_text || horario.hora_inicio %>" required>
+                        </div>
+
+                        <div class="col-md-6">
+                            <label class="form-label">
+                                <i class="bi bi-clock"></i>
+                                Hora fin
+                            </label>
+                            <input type="time" name="hora_fin" class="form-control" value="<%= horario.hora_fin_text || horario.hora_fin %>" required>
+                        </div>
+                    </div>
+                <% } else { %>
+                    <!-- MODO CREACIÓN: Selección múltiple de horas -->
+                    <div class="mb-4">
+                        <label class="form-label">
+                            <i class="bi bi-clock-history"></i>
+                            Horas del día
+                        </label>
+                        
+                        <div class="hours-card">
+                            <div class="card-header">
+                                <h5>
+                                    <i class="bi bi-grid-3x3-gap-fill"></i>
+                                    Selecciona las horas disponibles
+                                </h5>
+                            </div>
+                            <div class="card-body">
+                                <div class="hours-grid">
+                                    <% for(let hora = 0; hora < 24; hora++) { %>
+                                        <% let horaFormateada = hora.toString().padStart(2, '0') + ':00' %>
+                                        <% let horaFin = hora.toString().padStart(2, '0') + ':59' %>
+                                        <div class="hour-item" id="hour-item-<%= hora %>">
+                                            <div class="form-check">
+                                                <input class="form-check-input" 
+                                                       type="checkbox" 
+                                                       name="horas[]" 
+                                                       value="<%= hora %>"
+                                                       id="hora_<%= hora %>"
+                                                       <%= hora >= 9 && hora <= 18 ? 'checked' : '' %>>
+                                                <label class="form-check-label" for="hora_<%= hora %>">
+                                                    <%= horaFormateada %> <small class="text-muted">-</small><br>
+                                                    <strong><%= horaFin %></strong>
+                                                </label>
+                                            </div>
+                                        </div>
+                                    <% } %>
+                                </div>
+
+                                <!-- Botones de selección rápida -->
+                                <div class="quick-buttons">
+                                    <button type="button" class="btn-quick" onclick="seleccionarHoras(9, 18)">
+                                        <i class="bi bi-sun"></i>
+                                        Mañana (9-18)
+                                    </button>
+                                    <button type="button" class="btn-quick" onclick="seleccionarHoras(0, 23)">
+                                        <i class="bi bi-calendar-day"></i>
+                                        Todo el día
+                                    </button>
+                                    <button type="button" class="btn-quick" onclick="deseleccionarTodas()">
+                                        <i class="bi bi-eraser"></i>
+                                        Limpiar
+                                    </button>
+                                </div>
+
+                                <!-- Vista previa -->
+                                <div class="preview-alert" id="previewContainer" style="display: none;">
+                                    <strong>
+                                        <i class="bi bi-eye"></i>
+                                        Vista previa de horarios a crear:
+                                    </strong>
+                                    <span id="preview-text">No hay horas seleccionadas</span>
+                                </div>
+
+                                <div class="help-text">
+                                    <i class="bi bi-info-circle"></i>
+                                    <span>Cada hora seleccionada generará un horario independiente para los días elegidos</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                <% } %>
+
+                <!-- Estado -->
+                <div class="mb-4">
+                    <label class="form-label">
+                        <i class="bi bi-toggle-on"></i>
+                        Estado
+                    </label>
+                    <select name="estado" class="form-select">
+                        <option value="ACTIVO" <%= horario && horario.estado == 'ACTIVO' ? 'selected' : '' %>>ACTIVO</option>
+                        <option value="INACTIVO" <%= horario && horario.estado == 'INACTIVO' ? 'selected' : '' %>>INACTIVO</option>
+                    </select>
+                </div>
+
+                <!-- Botones -->
+                <div class="form-actions">
+                    <button type="submit" class="btn-primary" id="submitBtn">
+                        <i class="bi bi-<%= horario ? 'pencil-square' : 'plus-circle' %>"></i>
+                        <%= horario ? 'Actualizar' : 'Crear Horarios' %>
+                    </button>
+                    <a href="/profesional_horario" class="btn-secondary">
+                        <i class="bi bi-x-circle"></i>
+                        Cancelar
+                    </a>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        function seleccionarHoras(inicio, fin) {
+            for(let i = inicio; i <= fin; i++) {
+                const checkbox = document.getElementById('hora_' + i);
+                if(checkbox) {
+                    checkbox.checked = true;
+                    checkbox.closest('.hour-item')?.classList.add('selected');
+                }
+            }
+            actualizarPreview();
+        }
+
+        function deseleccionarTodas() {
+            for(let i = 0; i < 24; i++) {
+                const checkbox = document.getElementById('hora_' + i);
+                if(checkbox) {
+                    checkbox.checked = false;
+                    checkbox.closest('.hour-item')?.classList.remove('selected');
+                }
+            }
+            actualizarPreview();
+        }
+
+        function actualizarPreview() {
+            const checkboxes = document.querySelectorAll('input[name="horas[]"]');
+            const seleccionadas = [];
+            let totalSeleccionadas = 0;
+            
+            checkboxes.forEach(cb => {
+                if(cb.checked) {
+                    totalSeleccionadas++;
+                    const hora = cb.value.padStart(2, '0');
+                    seleccionadas.push(`${hora}:00 - ${hora}:59`);
+                    cb.closest('.hour-item')?.classList.add('selected');
+                } else {
+                    cb.closest('.hour-item')?.classList.remove('selected');
+                }
+            });
+            
+            const previewContainer = document.getElementById('previewContainer');
+            const previewText = document.getElementById('preview-text');
+            
+            if(seleccionadas.length > 0) {
+                previewContainer.style.display = 'block';
+                if(seleccionadas.length <= 10) {
+                    previewText.textContent = seleccionadas.join(', ');
+                } else {
+                    previewText.textContent = `${seleccionadas.length} horas seleccionadas: ${seleccionadas.slice(0, 5).join(', ')} y ${seleccionadas.length - 5} más...`;
+                }
+            } else {
+                previewContainer.style.display = 'none';
+                previewText.textContent = 'No hay horas seleccionadas';
+            }
+        }
+
+        function mostrarResumen() {
+            const diasSelect = document.querySelector('select[name="dia_semana"]');
+            const checkboxes = document.querySelectorAll('input[name="horas[]"]:checked');
+            const diasSeleccionados = diasSelect ? Array.from(diasSelect.selectedOptions).map(opt => opt.text) : [];
+            const horasSeleccionadas = Array.from(checkboxes).map(cb => {
+                const hora = cb.value.padStart(2, '0');
+                return `${hora}:00 - ${hora}:59`;
+            });
+
+            if(diasSeleccionados.length > 0 && horasSeleccionadas.length > 0) {
+                const totalHorarios = diasSeleccionados.length * horasSeleccionadas.length;
+                console.log(`Se crearán ${totalHorarios} horarios (${diasSeleccionados.length} días × ${horasSeleccionadas.length} horas)`);
+            }
+        }
+
+        // Inicializar eventos
+        document.addEventListener('DOMContentLoaded', function() {
+            const checkboxes = document.querySelectorAll('input[name="horas[]"]');
+            
+            // Agregar evento change a los checkboxes
+            checkboxes.forEach(cb => {
+                cb.addEventListener('change', function() {
+                    if(this.checked) {
+                        this.closest('.hour-item')?.classList.add('selected');
+                    } else {
+                        this.closest('.hour-item')?.classList.remove('selected');
+                    }
+                    actualizarPreview();
+                    mostrarResumen();
+                });
+            });
+            
+            // Actualizar al cargar
+            actualizarPreview();
+            
+            // Validar selección de días múltiples
+            const diasSelect = document.querySelector('select[name="dia_semana"][multiple]');
+            if(diasSelect) {
+                diasSelect.addEventListener('change', mostrarResumen);
+            }
+
+            // Manejar envío del formulario
+            const form = document.querySelector('form');
+            const submitBtn = document.getElementById('submitBtn');
+            
+            form.addEventListener('submit', function(e) {
+                if(!horario) {
+                    const checkboxes = document.querySelectorAll('input[name="horas[]"]:checked');
+                    const diasSelect = document.querySelector('select[name="dia_semana"][multiple]');
+                    const diasSeleccionados = diasSelect ? diasSelect.selectedOptions.length : 1;
+                    
+                    if(checkboxes.length === 0) {
+                        e.preventDefault();
+                        alert('Debes seleccionar al menos una hora');
+                        return;
+                    }
+                    
+                    if(diasSelect && diasSelect.selectedOptions.length === 0) {
+                        e.preventDefault();
+                        alert('Debes seleccionar al menos un día');
+                        return;
+                    }
+                    
+                    const totalHorarios = diasSeleccionados * checkboxes.length;
+                    if(!confirm(`¿Confirmas la creación de ${totalHorarios} horarios?`)) {
+                        e.preventDefault();
+                        return;
+                    }
+                }
+                
+                // Mostrar estado de carga
+                submitBtn.innerHTML = `
+                    <div class="loading"></div>
+                    <span>Procesando...</span>
+                `;
+                submitBtn.disabled = true;
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,112 @@
+
+<div class="container mt-4">
+
+  <h2 class="mb-3">
+    Turno #<%= turno.turno_id.toString() %>
+  </h2>
+
+  <!-- INFO GENERAL -->
+  <div class="card mb-4">
+    <div class="card-body">
+      <p><strong>Empresa:</strong> <%= turno.empresas.nombre %></p>
+
+      <p>
+        <strong>Cliente:</strong>
+        <%= turno.clientes.nombre %> <%= turno.clientes.apellido %>
+        — <%= turno.clientes.telefono %>
+      </p>
+
+      <p>
+        <strong>Profesional:</strong>
+        <%= turno.profesionales.nombre %> <%= turno.profesionales.apellido %>
+      </p>
+
+      <p>
+        <strong>Fecha:</strong> <%= turno.fecha %>
+        <strong>Hora:</strong> <%= turno.hora_inicio %> - <%= turno.hora_fin %>
+      </p>
+
+      <p>
+        <strong>Estado:</strong>
+        <span class="badge bg-secondary"><%= turno.estado %></span>
+      </p>
+
+      <% if (turno.observaciones) { %>
+        <p><strong>Observaciones:</strong> <%= turno.observaciones %></p>
+      <% } %>
+    </div>
+  </div>
+
+  <!-- SERVICIOS -->
+  <div class="card mb-4">
+    <div class="card-header">Servicios</div>
+    <ul class="list-group list-group-flush">
+      <% turno.turno_servicio.forEach(ts => { %>
+        <li class="list-group-item">
+          <%= ts.servicios.nombre %>
+          — <strong>Gs <%= ts.precio %></strong>
+          (<%= ts.duracion_minutos %> min)
+        </li>
+      <% }) %>
+    </ul>
+  </div>
+
+  <!-- CAMBIAR ESTADO -->
+  <% if (["SUPERADMIN", "PROFESIONAL", "ADMIN"].includes(userRol)) { %>
+    <div class="card mb-4">
+      <div class="card-header">Cambiar estado</div>
+      <div class="card-body">
+
+        <form method="POST" action="/turnos/<%= turno.turno_id.toString() %>/estado">
+
+          <div class="mb-3">
+            <label class="form-label">Estado</label>
+            <select name="estado" class="form-select" id="estadoSelect" required>
+              <option value="CONFIRMADO">CONFIRMADO</option>
+              <option value="ATENDIDO">ATENDIDO</option>
+              <option value="NO_ASISTIO">NO_ASISTIO</option>
+              <option value="CANCELADO">CANCELADO</option>
+            </select>
+          </div>
+
+          <div class="mb-3 d-none" id="motivoWrapper">
+            <label class="form-label">Motivo de cancelación</label>
+            <textarea
+              name="motivo_cancelacion"
+              class="form-control"
+              rows="3"
+              placeholder="Opcional"
+            ></textarea>
+          </div>
+
+          <button class="btn btn-primary">Actualizar estado</button>
+
+        </form>
+
+      </div>
+    </div>
+  <% } %>
+
+  <!-- CANCELACIÓN INFO -->
+  <% if (turno.turno_cancelacion) { %>
+    <div class="alert alert-warning">
+      <strong>Cancelado:</strong>
+      <%= turno.turno_cancelacion.motivo || "Sin motivo" %>
+    </div>
+  <% } %>
+
+  <a href="/turnos" class="btn btn-secondary">← Volver</a>
+
+</div>
+
+<script>
+  const estadoSelect = document.getElementById("estadoSelect");
+  const motivoWrapper = document.getElementById("motivoWrapper");
+
+  estadoSelect?.addEventListener("change", () => {
+    motivoWrapper.classList.toggle(
+      "d-none",
+      estadoSelect.value !== "CANCELADO"
+    );
+  });
+</script>

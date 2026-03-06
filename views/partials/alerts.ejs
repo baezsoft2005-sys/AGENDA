@@ -1,0 +1,21 @@
+<% if (query.success === "created") { %>
+  <div class="alert alert-success">Cliente creado correctamente</div>
+<% } %>
+
+<% if (query.success === "updated") { %>
+  <div class="alert alert-success">Cliente actualizado correctamente</div>
+<% } %>
+
+<% if (query.success === "deleted") { %>
+  <div class="alert alert-warning">Cliente eliminado</div>
+<% } %>
+
+<% if (errors && errors.length) { %>
+  <div class="alert alert-danger">
+    <ul class="mb-0">
+      <% errors.forEach(e => { %>
+        <li><%= e %></li>
+      <% }) %>
+    </ul>
+  </div>
+<% } %>

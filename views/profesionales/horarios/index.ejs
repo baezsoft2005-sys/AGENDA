@@ -1,0 +1,1146 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+<title>Horarios Recurrentes</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
+
+<style>
+:root {
+  --primary-color: #6200ee;
+  --primary-light: #9d46ff;
+  --primary-dark: #3700b3;
+  --secondary-color: #03dac6;
+  --secondary-light: #66fff9;
+  --secondary-dark: #00a896;
+  --surface-color: #ffffff;
+  --background-color: #f5f5f5;
+  --text-primary: #212121;
+  --text-secondary: #666666;
+  --border-color: #e0e0e0;
+  --success-color: #4caf50;
+  --danger-color: #f44336;
+  --warning-color: #ff9800;
+  --info-color: #2196f3;
+  --card-shadow: 0 2px 4px rgba(0,0,0,0.08), 0 4px 8px rgba(0,0,0,0.05);
+  --card-shadow-hover: 0 8px 16px rgba(0,0,0,0.1);
+  --elevation-1: 0 1px 3px rgba(0,0,0,0.12);
+  --elevation-2: 0 3px 6px rgba(0,0,0,0.15);
+  --elevation-3: 0 10px 20px rgba(0,0,0,0.15);
+  --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+body {
+  background-color: var(--background-color);
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+  color: var(--text-primary);
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+}
+
+.container {
+  max-width: 1400px;
+  padding: 16px !important;
+  animation: fadeIn 0.5s ease-out;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Header con Material Design */
+.page-header {
+  background: var(--surface-color);
+  border-radius: 24px;
+  padding: 1.5rem;
+  margin-bottom: 1.5rem;
+  box-shadow: var(--card-shadow);
+  border: 1px solid var(--border-color);
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  animation: slideDown 0.5s ease-out;
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.page-header h1 {
+  color: var(--primary-color);
+  font-weight: 700;
+  font-size: 1.8rem;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 3px solid transparent;
+  border-image: linear-gradient(90deg, var(--primary-color), var(--primary-light));
+  border-image-slice: 1;
+}
+
+.page-header h1 i {
+  background: linear-gradient(135deg, var(--primary-color), var(--primary-light));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  font-size: 2rem;
+}
+
+/* Botones de acción - Material Design */
+.action-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.action-buttons .btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  padding: 0.875rem 1.5rem;
+  font-weight: 600;
+  font-size: 0.95rem;
+  border-radius: 28px;
+  width: 100%;
+  border: none;
+  transition: var(--transition);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  box-shadow: var(--elevation-1);
+}
+
+.action-buttons .btn:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--elevation-3);
+}
+
+.action-buttons .btn:active {
+  transform: translateY(0);
+  box-shadow: var(--elevation-1);
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, var(--primary-color), var(--primary-light));
+  color: white;
+}
+
+.btn-primary:hover {
+  background: linear-gradient(135deg, var(--primary-light), var(--primary-color));
+}
+
+.btn-success {
+  background: linear-gradient(135deg, var(--secondary-color), var(--secondary-light));
+  color: var(--text-primary);
+}
+
+.btn-success:hover {
+  background: linear-gradient(135deg, var(--secondary-light), var(--secondary-color));
+}
+
+.btn-danger {
+  background: linear-gradient(135deg, var(--danger-color), #ff6659);
+  color: white;
+}
+
+.btn-danger:hover {
+  background: linear-gradient(135deg, #ff6659, var(--danger-color));
+}
+
+/* Filtro - Material Design */
+.filter-form {
+  background: var(--surface-color);
+  border-radius: 20px;
+  padding: 1.25rem;
+  margin-bottom: 1.5rem;
+  box-shadow: var(--card-shadow);
+  border: 1px solid var(--border-color);
+  animation: fadeIn 0.6s ease-out;
+}
+
+.filter-form select {
+  width: 100%;
+  padding: 0.875rem 1.25rem;
+  border-radius: 16px;
+  border: 2px solid var(--border-color);
+  background-color: white;
+  font-size: 1rem;
+  transition: var(--transition);
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='%236200ee' viewBox='0 0 16 16'%3E%3Cpath d='M7.247 11.14L2.451 5.658C1.885 5.013 2.345 4 3.204 4h9.592a1 1 0 0 1 .753 1.659l-4.796 5.48a1 1 0 0 1-1.506 0z'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 1.25rem center;
+  background-size: 16px;
+}
+
+.filter-form select:hover {
+  border-color: var(--primary-light);
+}
+
+.filter-form select:focus {
+  outline: none;
+  border-color: var(--primary-color);
+  box-shadow: 0 0 0 3px rgba(98, 0, 238, 0.15);
+}
+
+.filter-form .btn-secondary {
+  background: transparent;
+  border: 2px solid var(--border-color);
+  color: var(--text-primary);
+  padding: 0.875rem 2rem;
+  border-radius: 28px;
+  font-weight: 600;
+  transition: var(--transition);
+  width: 100%;
+}
+
+.filter-form .btn-secondary:hover {
+  background: rgba(98, 0, 238, 0.05);
+  border-color: var(--primary-color);
+  color: var(--primary-color);
+  transform: translateY(-2px);
+  box-shadow: var(--elevation-2);
+}
+
+/* Cards de horarios - Material Design */
+.horarios-container {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.horario-card {
+  background: var(--surface-color);
+  border-radius: 20px;
+  padding: 1.25rem;
+  box-shadow: var(--card-shadow);
+  border: 1px solid var(--border-color);
+  position: relative;
+  transition: var(--transition);
+  animation: slideInCard 0.5s ease-out;
+  animation-fill-mode: both;
+}
+
+.horario-card:nth-child(1) { animation-delay: 0.1s; }
+.horario-card:nth-child(2) { animation-delay: 0.15s; }
+.horario-card:nth-child(3) { animation-delay: 0.2s; }
+.horario-card:nth-child(4) { animation-delay: 0.25s; }
+.horario-card:nth-child(5) { animation-delay: 0.3s; }
+.horario-card:nth-child(6) { animation-delay: 0.35s; }
+.horario-card:nth-child(7) { animation-delay: 0.4s; }
+.horario-card:nth-child(8) { animation-delay: 0.45s; }
+.horario-card:nth-child(9) { animation-delay: 0.5s; }
+.horario-card:nth-child(10) { animation-delay: 0.55s; }
+
+@keyframes slideInCard {
+  from {
+    opacity: 0;
+    transform: translateX(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.horario-card:hover {
+  transform: translateY(-4px) scale(1.01);
+  box-shadow: var(--card-shadow-hover);
+  border-color: var(--primary-light);
+}
+
+.horario-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 4px;
+  background: linear-gradient(90deg, var(--primary-color), var(--primary-light));
+  border-radius: 20px 20px 0 0;
+}
+
+.horario-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 1rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px dashed rgba(98, 0, 238, 0.2);
+}
+
+.horario-profesional {
+  font-weight: 700;
+  font-size: 1.1rem;
+  color: var(--primary-color);
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.horario-profesional i {
+  width: 32px;
+  height: 32px;
+  background: linear-gradient(135deg, var(--primary-color), var(--primary-light));
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-size: 1rem;
+}
+
+.horario-estado {
+  padding: 0.35rem 1rem;
+  border-radius: 20px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  box-shadow: var(--elevation-1);
+}
+
+.horario-estado.activo {
+  background: linear-gradient(135deg, rgba(76, 175, 80, 0.1), rgba(76, 175, 80, 0.2));
+  color: #2e7d32;
+  border-left: 3px solid var(--success-color);
+}
+
+.horario-estado.inactivo {
+  background: linear-gradient(135deg, rgba(244, 67, 54, 0.1), rgba(244, 67, 54, 0.2));
+  color: #c62828;
+  border-left: 3px solid var(--danger-color);
+}
+
+.horario-detalle {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin-bottom: 1.25rem;
+}
+
+.detalle-item {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 0.95rem;
+  padding: 0.5rem;
+  background: rgba(98, 0, 238, 0.02);
+  border-radius: 12px;
+  transition: var(--transition);
+}
+
+.detalle-item:hover {
+  background: rgba(98, 0, 238, 0.05);
+  transform: translateX(4px);
+}
+
+.detalle-item i {
+  width: 24px;
+  height: 24px;
+  background: linear-gradient(135deg, var(--primary-color), var(--primary-light));
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-size: 0.8rem;
+}
+
+.detalle-item strong {
+  color: var(--text-secondary);
+  font-weight: 600;
+  margin-right: 0.25rem;
+  min-width: 45px;
+}
+
+/* Botones de acción en cards */
+.horario-acciones {
+  display: flex;
+  gap: 0.75rem;
+  margin-top: 1rem;
+  padding-top: 1rem;
+  border-top: 1px solid rgba(98, 0, 238, 0.1);
+}
+
+.horario-acciones .btn {
+  flex: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.75rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  border-radius: 16px;
+  border: none;
+  transition: var(--transition);
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+  box-shadow: var(--elevation-1);
+}
+
+.horario-acciones .btn-warning {
+  background: linear-gradient(135deg, rgba(255, 152, 0, 0.1), rgba(255, 152, 0, 0.2));
+  color: #ed6c02;
+  border-left: 3px solid var(--warning-color);
+}
+
+.horario-acciones .btn-warning:hover {
+  background: linear-gradient(135deg, rgba(255, 152, 0, 0.2), rgba(255, 152, 0, 0.3));
+  transform: translateY(-2px);
+  box-shadow: var(--elevation-2);
+}
+
+.horario-acciones .btn-danger {
+  background: linear-gradient(135deg, rgba(244, 67, 54, 0.1), rgba(244, 67, 54, 0.2));
+  color: #c62828;
+  border-left: 3px solid var(--danger-color);
+}
+
+.horario-acciones .btn-danger:hover {
+  background: linear-gradient(135deg, rgba(244, 67, 54, 0.2), rgba(244, 67, 54, 0.3));
+  transform: translateY(-2px);
+  box-shadow: var(--elevation-2);
+}
+
+/* Tabla Desktop - Material Design */
+@media (min-width: 768px) {
+  .horarios-container {
+    display: none;
+  }
+  
+  .table {
+    display: table;
+    background: white;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: var(--card-shadow);
+    border: 1px solid var(--border-color);
+    animation: fadeIn 0.5s ease-out;
+  }
+  
+  .table thead {
+    background: linear-gradient(135deg, rgba(98, 0, 238, 0.05), rgba(157, 70, 255, 0.05));
+  }
+  
+  .table th {
+    font-weight: 600;
+    color: var(--primary-color);
+    border-bottom: 3px solid var(--primary-light);
+    padding: 1.25rem 1rem;
+    text-transform: uppercase;
+    font-size: 0.85rem;
+    letter-spacing: 0.5px;
+  }
+  
+  .table td {
+    padding: 1.25rem 1rem;
+    vertical-align: middle;
+    border-bottom: 1px solid var(--border-color);
+  }
+  
+  .table tbody tr {
+    transition: var(--transition);
+  }
+  
+  .table tbody tr:hover {
+    background: rgba(98, 0, 238, 0.02);
+  }
+  
+  .badge {
+    padding: 0.5rem 1rem;
+    border-radius: 20px;
+    font-weight: 600;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+  
+  .badge.bg-success {
+    background: linear-gradient(135deg, #4caf50, #66bb6a) !important;
+    box-shadow: 0 2px 8px rgba(76, 175, 80, 0.3);
+  }
+  
+  .badge.bg-secondary {
+    background: linear-gradient(135deg, #9e9e9e, #bdbdbd) !important;
+  }
+  
+  .table .btn {
+    border-radius: 12px;
+    padding: 0.5rem;
+    width: 36px;
+    height: 36px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: none;
+    transition: var(--transition);
+    margin: 0 2px;
+  }
+  
+  .table .btn-warning {
+    background: linear-gradient(135deg, rgba(255, 152, 0, 0.1), rgba(255, 152, 0, 0.2));
+    color: #ed6c02;
+  }
+  
+  .table .btn-warning:hover {
+    background: linear-gradient(135deg, rgba(255, 152, 0, 0.2), rgba(255, 152, 0, 0.3));
+    transform: translateY(-2px);
+    box-shadow: var(--elevation-2);
+  }
+  
+  .table .btn-danger {
+    background: linear-gradient(135deg, rgba(244, 67, 54, 0.1), rgba(244, 67, 54, 0.2));
+    color: #c62828;
+  }
+  
+  .table .btn-danger:hover {
+    background: linear-gradient(135deg, rgba(244, 67, 54, 0.2), rgba(244, 67, 54, 0.3));
+    transform: translateY(-2px);
+    box-shadow: var(--elevation-2);
+  }
+}
+
+/* Paginación - Material Design */
+.pagination {
+  margin-top: 2rem;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.page-item .page-link {
+  border-radius: 12px !important;
+  padding: 0.75rem 1.25rem;
+  border: 2px solid var(--border-color);
+  color: var(--text-primary);
+  font-weight: 600;
+  transition: var(--transition);
+  background: white;
+}
+
+.page-item .page-link:hover {
+  border-color: var(--primary-color);
+  background: rgba(98, 0, 238, 0.05);
+  color: var(--primary-color);
+  transform: translateY(-2px);
+  box-shadow: var(--elevation-2);
+}
+
+.page-item.active .page-link {
+  background: linear-gradient(135deg, var(--primary-color), var(--primary-light));
+  border-color: transparent;
+  color: white;
+  box-shadow: 0 4px 12px rgba(98, 0, 238, 0.3);
+}
+
+/* Modales - Material Design */
+.modal-dialog {
+  margin: 16px;
+}
+
+.modal-content {
+  border-radius: 28px;
+  border: none;
+  box-shadow: var(--elevation-3);
+  overflow: hidden;
+  animation: modalSlideIn 0.3s ease-out;
+}
+
+@keyframes modalSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(-30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.modal-header {
+  background: linear-gradient(135deg, rgba(98, 0, 238, 0.05), rgba(157, 70, 255, 0.05));
+  border-bottom: 2px solid var(--primary-light);
+  padding: 1.5rem;
+}
+
+.modal-header .modal-title {
+  font-weight: 700;
+  color: var(--primary-color);
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.modal-header .modal-title i {
+  background: linear-gradient(135deg, var(--primary-color), var(--primary-light));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.modal-body {
+  padding: 1.5rem;
+}
+
+.modal-body .form-label {
+  font-weight: 600;
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+  margin-bottom: 0.5rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.modal-body .form-label i {
+  color: var(--primary-color);
+}
+
+.modal-body .form-control,
+.modal-body .form-select {
+  border-radius: 16px;
+  padding: 0.875rem 1.25rem;
+  border: 2px solid var(--border-color);
+  transition: var(--transition);
+  font-size: 1rem;
+}
+
+.modal-body .form-control:hover,
+.modal-body .form-select:hover {
+  border-color: var(--primary-light);
+}
+
+.modal-body .form-control:focus,
+.modal-body .form-select:focus {
+  outline: none;
+  border-color: var(--primary-color);
+  box-shadow: 0 0 0 3px rgba(98, 0, 238, 0.15);
+}
+
+.modal-footer {
+  border-top: 2px solid rgba(98, 0, 238, 0.1);
+  padding: 1.5rem;
+  gap: 0.75rem;
+}
+
+.modal-footer .btn {
+  flex: 1;
+  padding: 0.875rem;
+  border-radius: 28px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  transition: var(--transition);
+  border: none;
+}
+
+.modal-footer .btn-secondary {
+  background: transparent;
+  border: 2px solid var(--border-color);
+  color: var(--text-primary);
+}
+
+.modal-footer .btn-secondary:hover {
+  border-color: var(--primary-color);
+  background: rgba(98, 0, 238, 0.05);
+  color: var(--primary-color);
+  transform: translateY(-2px);
+}
+
+.modal-footer .btn-danger {
+  background: linear-gradient(135deg, var(--danger-color), #ff6659);
+  color: white;
+  box-shadow: 0 4px 12px rgba(244, 67, 54, 0.3);
+}
+
+.modal-footer .btn-success {
+  background: linear-gradient(135deg, var(--secondary-color), var(--secondary-light));
+  color: var(--text-primary);
+  box-shadow: 0 4px 12px rgba(3, 218, 198, 0.3);
+}
+
+/* Empty state */
+.empty-state {
+  text-align: center;
+  padding: 3rem 2rem;
+  background: white;
+  border-radius: 20px;
+  box-shadow: var(--card-shadow);
+  border: 2px dashed var(--border-color);
+  animation: fadeIn 0.5s ease-out;
+}
+
+.empty-state i {
+  font-size: 4rem;
+  background: linear-gradient(135deg, #bdbdbd, #e0e0e0);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  margin-bottom: 1rem;
+}
+
+.empty-state p {
+  color: var(--text-secondary);
+  font-size: 1.1rem;
+  margin-bottom: 1.5rem;
+}
+
+/* Texto informativo */
+.text-muted-small {
+  display: block;
+  margin-top: 0.75rem;
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  background: rgba(98, 0, 238, 0.05);
+  padding: 0.75rem 1rem;
+  border-radius: 12px;
+  border-left: 3px solid var(--primary-color);
+}
+
+.text-muted-small i {
+  color: var(--primary-color);
+  margin-right: 0.5rem;
+}
+
+/* Responsive */
+@media (min-width: 768px) {
+  .page-header {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+  
+  .page-header h1 {
+    border-bottom: none;
+    padding-bottom: 0;
+  }
+  
+  .action-buttons {
+    flex-direction: row;
+    width: auto;
+  }
+  
+  .action-buttons .btn {
+    width: auto;
+    min-width: 180px;
+  }
+  
+  .filter-form .row {
+    flex-direction: row;
+    align-items: center;
+    gap: 1rem;
+  }
+  
+  .filter-form select {
+    width: 300px;
+  }
+  
+  .filter-form .btn-secondary {
+    width: auto;
+  }
+}
+
+@media (min-width: 1024px) {
+  .action-buttons .btn {
+    min-width: 200px;
+  }
+}
+
+/* Animaciones adicionales */
+@keyframes pulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(98, 0, 238, 0.4);
+  }
+  70% {
+    box-shadow: 0 0 0 10px rgba(98, 0, 238, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(98, 0, 238, 0);
+  }
+}
+
+.btn-primary:focus {
+  animation: pulse 1.5s infinite;
+}
+
+/* Scrollbar personalizado */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--background-color);
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(135deg, var(--primary-light), var(--primary-color));
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(135deg, var(--primary-color), var(--primary-dark));
+}
+</style>
+</head>
+
+<body>
+<div class="container py-3">
+
+<!-- Header con acciones -->
+<div class="page-header">
+  <h1>
+    <i class="bi bi-calendar-week"></i>
+    Horarios Recurrentes
+  </h1>
+  
+  <div class="action-buttons">
+    <a href="/profesional_horario/create" class="btn btn-primary">
+      <i class="bi bi-plus-circle"></i> Añadir Horario
+    </a>
+    <button class="btn btn-success" data-bs-toggle="modal" data-bs-target="#generarSlotsModal">
+      <i class="bi bi-clock-history"></i> Generar Slots
+    </button>
+    <button class="btn btn-danger" data-bs-toggle="modal" data-bs-target="#eliminarSlotsModal">
+      <i class="bi bi-trash"></i> Eliminar Slots
+    </button>
+  </div>
+</div>
+
+<!-- Filtro por profesional -->
+<div class="filter-form">
+  <form method="GET" class="row g-3">
+    <div class="col">
+      <select name="profesional_id" class="form-select">
+        <option value="">Todos los profesionales</option>
+        <% profesionales.forEach(p => { %>
+          <option value="<%= p.profesional_id %>" <%= filters.profesional_id == p.profesional_id ? 'selected' : '' %>>
+            <%= p.nombre %> <%= p.apellido %>
+          </option>
+        <% }) %>
+      </select>
+    </div>
+    <div class="col-auto">
+      <button class="btn btn-secondary">
+        <i class="bi bi-funnel"></i> Filtrar
+      </button>
+    </div>
+  </form>
+</div>
+
+<!-- VISTA MÓVIL: Cards -->
+<div class="horarios-container">
+  <% if (horarios.length === 0) { %>
+    <div class="empty-state">
+      <i class="bi bi-calendar-x"></i>
+      <p>No hay horarios configurados</p>
+      <a href="/profesional_horario/create" class="btn btn-primary">
+        <i class="bi bi-plus-circle"></i> Crear primer horario
+      </a>
+    </div>
+  <% } else { %>
+    <% horarios.forEach(h => { %>
+      <div class="horario-card">
+        <div class="horario-header">
+          <span class="horario-profesional">
+            <i class="bi bi-person-badge"></i>
+            <%= h.profesionales.nombre.split(' ')[0] %> <%= h.profesionales.apellido.split(' ')[0] %>
+          </span>
+          <span class="horario-estado <%= h.estado.toLowerCase() %>">
+            <%= h.estado %>
+          </span>
+        </div>
+        
+        <div class="horario-detalle">
+          <div class="detalle-item">
+            <i class="bi bi-calendar-day"></i>
+            <span><strong>Día:</strong> <%= h.dia_texto %></span>
+          </div>
+          <div class="detalle-item">
+            <i class="bi bi-clock"></i>
+            <span><strong>Horario:</strong> <%= h.hora_inicio_text %> - <%= h.hora_fin_text %></span>
+          </div>
+        </div>
+        
+        <div class="horario-acciones">
+          <a href="/profesional_horario/edit/<%= h.horario_id %>" class="btn btn-warning">
+            <i class="bi bi-pencil"></i> Editar
+          </a>
+          <form method="POST" action="/profesional_horario/delete/<%= h.horario_id %>" class="d-inline" style="flex: 1;">
+            <button class="btn btn-danger" onclick="return confirm('¿Eliminar este horario?')">
+              <i class="bi bi-trash"></i> Eliminar
+            </button>
+          </form>
+        </div>
+      </div>
+    <% }) %>
+  <% } %>
+</div>
+
+<!-- VISTA DESKTOP: Tabla -->
+<table class="table table-bordered">
+  <thead>
+    <tr>
+      <th>Profesional</th>
+      <th>Día</th>
+      <th>Hora Inicio</th>
+      <th>Hora Fin</th>
+      <th>Estado</th>
+      <th>Acciones</th>
+    </tr>
+  </thead>
+  <tbody>
+    <% horarios.forEach(h => { %>
+      <tr>
+        <td><%= h.profesionales.nombre %> <%= h.profesionales.apellido %></td>
+        <td><%= h.dia_texto %></td>
+        <td><%= h.hora_inicio_text %></td>
+        <td><%= h.hora_fin_text %></td>
+        <td>
+          <span class="badge <%= h.estado === 'ACTIVO' ? 'bg-success' : 'bg-secondary' %>">
+            <%= h.estado %>
+          </span>
+        </td>
+        <td>
+          <a href="/profesional_horario/edit/<%= h.horario_id %>" class="btn btn-warning">
+            <i class="bi bi-pencil"></i>
+          </a>
+          <form method="POST" action="/profesional_horario/delete/<%= h.horario_id %>" class="d-inline">
+            <button class="btn btn-danger" onclick="return confirm('¿Eliminar horario?')">
+              <i class="bi bi-trash"></i>
+            </button>
+          </form>
+        </td>
+      </tr>
+    <% }) %>
+  </tbody>
+</table>
+
+<!-- Paginación -->
+<% if (totalPages > 1) { %>
+  <nav>
+    <ul class="pagination">
+      <% for(let i = 1; i <= totalPages; i++) { %>
+        <li class="page-item <%= currentPage === i ? 'active' : '' %>">
+          <a class="page-link" href="?page=<%= i %><%= filters.profesional_id ? '&profesional_id=' + filters.profesional_id : '' %>">
+            <%= i %>
+          </a>
+        </li>
+      <% } %>
+    </ul>
+  </nav>
+<% } %>
+
+<!-- MODAL: Eliminar Slots -->
+<div class="modal fade" id="eliminarSlotsModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <form action="/profesional_horario/eliminar_slots" method="POST">
+        <div class="modal-header">
+          <h5 class="modal-title">
+            <i class="bi bi-trash3"></i> Eliminar Slots
+          </h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+        </div>
+        
+        <div class="modal-body">
+          <div class="mb-3">
+            <label for="profesional_id" class="form-label">
+              <i class="bi bi-person-badge"></i> Profesional
+            </label>
+            <select name="profesional_id" id="profesional_id" class="form-select" required>
+              <option value="">Seleccionar profesional</option>
+              <% profesionales.forEach(p => { %>
+                <option value="<%= p.profesional_id %>"><%= p.nombre %> <%= p.apellido %></option>
+              <% }) %>
+            </select>
+          </div>
+
+          <div class="row g-2">
+            <div class="col-6">
+              <label for="fecha_inicio" class="form-label">
+                <i class="bi bi-calendar-start"></i> Fecha inicio
+              </label>
+              <input type="date" class="form-control" id="fecha_inicio" name="fecha_inicio" required>
+            </div>
+            <div class="col-6">
+              <label for="fecha_fin" class="form-label">
+                <i class="bi bi-calendar-end"></i> Fecha fin
+              </label>
+              <input type="date" class="form-control" id="fecha_fin" name="fecha_fin" required>
+            </div>
+          </div>
+
+          <small class="text-muted-small">
+            <i class="bi bi-info-circle"></i>
+            Esto eliminará todos los slots del profesional en el rango de fechas indicado.
+          </small>
+        </div>
+        
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+          <button type="submit" class="btn btn-danger">
+            <i class="bi bi-trash"></i> Eliminar Slots
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL: Generar Slots -->
+<div class="modal fade" id="generarSlotsModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <form method="POST" action="/profesional_horario/generar-slots">
+        <div class="modal-header">
+          <h5 class="modal-title">
+            <i class="bi bi-clock-history"></i> Generar Slots
+          </h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        
+        <div class="modal-body">
+          <div class="mb-3">
+            <label class="form-label">
+              <i class="bi bi-person-badge"></i> Profesional
+            </label>
+            <select name="profesional_id" class="form-select" required>
+              <option value="">Seleccione profesional</option>
+              <% profesionales.forEach(p => { %>
+                <option value="<%= p.profesional_id %>"><%= p.nombre %> <%= p.apellido %></option>
+              <% }) %>
+            </select>
+          </div>
+          
+          <div class="row g-2">
+            <div class="col-6">
+              <label class="form-label">
+                <i class="bi bi-calendar-start"></i> Fecha inicio
+              </label>
+              <input type="date" name="fecha_inicio" class="form-control" required>
+            </div>
+            <div class="col-6">
+              <label class="form-label">
+                <i class="bi bi-calendar-end"></i> Fecha fin
+              </label>
+              <input type="date" name="fecha_fin" class="form-control" required>
+            </div>
+          </div>
+          
+          <small class="text-muted-small">
+            <i class="bi bi-info-circle"></i>
+            Se generarán slots para todos los días según los horarios recurrentes del profesional.
+          </small>
+        </div>
+        
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button>
+          <button type="submit" class="btn btn-success">
+            <i class="bi bi-check-circle"></i> Generar
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+// Mejoras para móvil y Material Design
+document.addEventListener('DOMContentLoaded', function() {
+  // Prevenir zoom en inputs en móvil
+  const inputs = document.querySelectorAll('input[type="date"], select');
+  inputs.forEach(input => {
+    input.addEventListener('touchstart', function(e) {
+      e.stopPropagation();
+    });
+  });
+  
+  // Feedback táctil para botones
+  const buttons = document.querySelectorAll('.btn');
+  buttons.forEach(button => {
+    button.addEventListener('touchstart', function() {
+      this.style.transform = 'scale(0.98)';
+    });
+    button.addEventListener('touchend', function() {
+      this.style.transform = 'scale(1)';
+    });
+    button.addEventListener('touchcancel', function() {
+      this.style.transform = 'scale(1)';
+    });
+  });
+  
+  // Validación de fechas en modales
+  const fechaInicio = document.getElementById('fecha_inicio');
+  const fechaFin = document.getElementById('fecha_fin');
+  
+  if (fechaInicio && fechaFin) {
+    fechaInicio.addEventListener('change', function() {
+      fechaFin.min = this.value;
+      if (fechaFin.value && fechaFin.value < this.value) {
+        fechaFin.value = this.value;
+      }
+    });
+  }
+  
+  // Efecto ripple para botones (Material Design)
+  buttons.forEach(button => {
+    button.addEventListener('click', function(e) {
+      const rect = this.getBoundingClientRect();
+      const x = e.clientX - rect.left;
+      const y = e.clientY - rect.top;
+      
+      const ripple = document.createElement('span');
+      ripple.style.position = 'absolute';
+      ripple.style.width = '0';
+      ripple.style.height = '0';
+      ripple.style.borderRadius = '50%';
+      ripple.style.backgroundColor = 'rgba(255, 255, 255, 0.4)';
+      ripple.style.transform = 'translate(-50%, -50%)';
+      ripple.style.left = x + 'px';
+      ripple.style.top = y + 'px';
+      ripple.style.transition = 'width 0.5s, height 0.5s, opacity 0.5s';
+      ripple.style.pointerEvents = 'none';
+      
+      this.style.position = 'relative';
+      this.appendChild(ripple);
+      
+      setTimeout(() => {
+        ripple.style.width = '200px';
+        ripple.style.height = '200px';
+        ripple.style.opacity = '0';
+      }, 10);
+      
+      setTimeout(() => {
+        ripple.remove();
+      }, 500);
+    });
+  });
+});
+</script>
+
+</body>
+</html>

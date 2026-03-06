@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <!-- SweetAlert2 CSS -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.min.css">
+  
+  <!-- SweetAlert2 JS -->
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  <meta charset="UTF-8">
+  <title>Sistema de turnos</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    :root {
+      --primary-color: #6200ee;
+      --primary-light: #9d46ff;
+      --secondary-color: #03dac6;
+      --surface-color: #ffffff;
+      --background-color: #f5f5f5;
+      --text-primary: #212121;
+      --text-secondary: #666666;
+      --border-color: #e0e0e0;
+      --success-color: #4caf50;
+      --card-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+      background-color: var(--background-color);
+      color: var(--text-primary);
+      line-height: 1.6;
+    }
+
+    /* Navbar Material Design */
+    .navbar {
+      background: var(--surface-color);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+      padding: 0.75rem 0;
+      margin-bottom: 2.5rem;
+      position: relative;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .container {
+      max-width: 1400px;
+    }
+
+    /* Logo del sistema */
+    .system-logo {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      text-decoration: none;
+      padding: 0.75rem 1.25rem;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--primary-color), var(--primary-light));
+      color: white !important;
+      font-weight: 700;
+      font-size: 1.25rem;
+      transition: all 0.3s ease;
+      margin-right: 2rem;
+    }
+
+    .system-logo:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 16px rgba(98, 0, 238, 0.3);
+    }
+
+    .system-logo i {
+      font-size: 1.5rem;
+    }
+
+    /* Elementos del menú */
+    .nav-menu {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .nav-item {
+      position: relative;
+    }
+
+    .nav-link {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.875rem 1.25rem;
+      border-radius: 12px;
+      color: var(--text-secondary) !important;
+      font-weight: 600;
+      font-size: 0.95rem;
+      text-decoration: none;
+      transition: all 0.3s ease;
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
+    }
+
+    .nav-link:hover {
+      background-color: rgba(98, 0, 238, 0.08);
+      color: var(--primary-color) !important;
+      transform: translateY(-1px);
+    }
+
+    .nav-link.active {
+      background-color: rgba(98, 0, 238, 0.12);
+      color: var(--primary-color) !important;
+      font-weight: 700;
+    }
+
+    .nav-link.active::after {
+      content: "";
+      position: absolute;
+      bottom: -4px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 24px;
+      height: 3px;
+      background: var(--primary-color);
+      border-radius: 2px;
+    }
+
+    .nav-link i {
+      font-size: 1.1rem;
+      width: 20px;
+      text-align: center;
+    }
+
+    /* Botón hamburguesa */
+    .navbar-toggler {
+      border: 2px solid var(--border-color);
+      border-radius: 10px;
+      padding: 0.5rem 0.75rem;
+      transition: all 0.3s ease;
+    }
+
+    .navbar-toggler:focus {
+      box-shadow: 0 0 0 3px rgba(98, 0, 238, 0.1);
+      outline: none;
+    }
+
+    .navbar-toggler-icon {
+      background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='%23606060' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
+      width: 1.25rem;
+      height: 1.25rem;
+    }
+
+    /* Menú desplegable móvil */
+    @media (max-width: 992px) {
+      .navbar-collapse {
+        background: var(--surface-color);
+        border-radius: 16px;
+        margin-top: 1rem;
+        padding: 1rem;
+        box-shadow: var(--card-shadow);
+        border: 1px solid var(--border-color);
+      }
+      
+      .nav-menu {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0.5rem;
+      }
+      
+      .nav-link {
+        padding: 1rem 1.25rem;
+        border-radius: 10px;
+        justify-content: flex-start;
+      }
+      
+      .nav-link.active::after {
+        left: 0;
+        transform: none;
+        width: 4px;
+        height: 100%;
+        top: 0;
+        bottom: 0;
+        border-radius: 0 2px 2px 0;
+      }
+      
+      .system-logo {
+        margin-right: 0;
+        margin-bottom: 1rem;
+        justify-content: center;
+      }
+    }
+
+    @media (max-width: 576px) {
+      .system-logo {
+        font-size: 1.1rem;
+        padding: 0.5rem 1rem;
+      }
+      
+      .system-logo i {
+        font-size: 1.3rem;
+      }
+      
+      .nav-link {
+        padding: 0.875rem 1rem;
+        font-size: 0.9rem;
+      }
+    }
+
+    /* Contenedor principal */
+    .main-container {
+      background: var(--surface-color);
+      border-radius: 20px;
+      padding: 2.5rem;
+      box-shadow: var(--card-shadow);
+      border: 1px solid var(--border-color);
+      margin-bottom: 2rem;
+      animation: fadeIn 0.4s ease-out;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(15px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Estilos para el contenido de las páginas */
+    .page-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 2rem;
+      padding-bottom: 1.5rem;
+      border-bottom: 2px solid #f0f0f0;
+    }
+
+    .page-title {
+      color: var(--primary-color);
+      font-weight: 800;
+      font-size: 2.25rem;
+      margin: 0;
+    }
+
+    /* Botones generales */
+    .btn {
+      border-radius: 12px;
+      padding: 0.875rem 1.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      font-size: 0.95rem;
+      border: none;
+      transition: all 0.3s ease;
+    }
+
+    .btn-primary {
+      background-color: var(--primary-color);
+    }
+
+    .btn-primary:hover {
+      background-color: #4a00c8;
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(98, 0, 238, 0.3);
+    }
+
+    /* Cards */
+    .card {
+      border: none;
+      border-radius: 16px;
+      box-shadow: var(--card-shadow);
+      border: 1px solid var(--border-color);
+    }
+
+    .card-header {
+      background: linear-gradient(135deg, #f0f2ff 0%, #e8eaff 100%);
+      border-bottom: 1px solid var(--border-color);
+      padding: 1.25rem 1.5rem;
+      font-weight: 600;
+      color: var(--primary-color);
+    }
+
+    .card-body {
+      padding: 1.5rem;
+    }
+
+    /* Badges */
+    .badge {
+      border-radius: 20px;
+      padding: 0.5rem 1rem;
+      font-weight: 600;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
+    }
+
+    /* Tablas */
+    .table {
+      margin-bottom: 0;
+    }
+
+    .table th {
+      font-weight: 600;
+      color: var(--primary-color);
+      text-transform: uppercase;
+      font-size: 0.875rem;
+      letter-spacing: 0.5px;
+      border-top: none;
+    }
+
+    .table tbody tr:hover {
+      background-color: rgba(98, 0, 238, 0.04);
+    }
+
+    /* Alertas */
+    .alert {
+      border-radius: 12px;
+      border: none;
+      box-shadow: var(--card-shadow);
+    }
+
+    /* Paginación */
+    .pagination .page-link {
+      border: none;
+      border-radius: 10px;
+      margin: 0 0.25rem;
+      transition: all 0.3s ease;
+    }
+
+    .pagination .page-item.active .page-link {
+      background: linear-gradient(135deg, var(--primary-color), var(--primary-light));
+      color: white;
+      box-shadow: 0 2px 8px rgba(98, 0, 238, 0.2);
+    }
+  </style>
+</head>
+<body>
+<%
+  const page = typeof currentPage !== 'undefined' ? currentPage : '';
+%>
+
+<!-- Navbar Material Design -->
+<nav class="navbar navbar-expand-lg">
+  <div class="container">
+    <!-- Logo del sistema -->
+    <a class="system-logo" href="/">
+      <i class="fas fa-calendar-check"></i>
+      <span>TurnoPY</span>
+    </a>
+
+    <!-- Botón hamburguesa para móviles -->
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarTurnos">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    
+    <!-- Menú de navegación -->
+    <div class="collapse navbar-collapse" id="navbarTurnos">
+      <div class="nav-menu">
+        <div class="nav-item">
+          <a class="nav-link <%= page === 'clientes' ? 'active' : '' %>" href="/clientes">
+            <i class="fas fa-users"></i>
+            <span>Clientes</span>
+          </a>
+        </div>
+        
+        <div class="nav-item">
+          <a class="nav-link <%= page === 'profesionales' ? 'active' : '' %>" href="/profesionales">
+            <i class="fas fa-user-md"></i>
+            <span>Profesionales</span>
+          </a>
+        </div>
+        
+        <div class="nav-item">
+          <a class="nav-link <%= page === 'servicios' ? 'active' : '' %>" href="/servicios">
+            <i class="fas fa-concierge-bell"></i>
+            <span>Servicios</span>
+          </a>
+        </div>
+        
+        <div class="nav-item">
+          <a class="nav-link <%= page === 'agenda_slot' ? 'active' : '' %>" href="/agenda_slot">
+            <i class="fas fa-calendar-alt"></i>
+            <span>Agenda Slots</span>
+          </a>
+        </div>
+        
+        <div class="nav-item">
+          <a class="nav-link <%= page === 'turnos' ? 'active' : '' %>" href="/turnos">
+            <i class="fas fa-clock"></i>
+            <span>Turnos</span>
+          </a>
+        </div>
+        
+        <div class="nav-item">
+          <a class="nav-link <%= page === 'profesional_horario' ? 'active' : '' %>" href="/profesional_horario">
+            <i class="fas fa-business-time"></i>
+            <span>Horarios</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- Contenido principal -->
+<div class="container">
+  <div class="main-container">
+    <%- body %>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/js/all.min.js"></script>
+
+<script>
+
+  // Función de confirmación para eliminaciones
+  function confirmarEliminar() {
+    return confirm("¿Estás seguro de eliminar este registro? Esta acción no se puede deshacer.");
+  }
+</script>
+
+</body>
+</html>

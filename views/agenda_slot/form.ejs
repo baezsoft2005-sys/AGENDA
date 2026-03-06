@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title><%= slot ? 'Editar turno' : 'Crear turno' %></title>
+
+  <style>
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+      background: #F8FAFC;
+      color: #1F2937;
+    }
+
+    .container {
+      max-width: 600px;
+      margin: 40px auto;
+      padding: 0 20px;
+    }
+
+    h1 { font-size: 22px; margin-bottom: 20px; }
+
+    .card {
+      background: white;
+      padding: 24px;
+      border-radius: 16px;
+      box-shadow: 0 6px 18px rgba(0,0,0,.06);
+    }
+
+    label { font-size: 13px; color: #6B7280; }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 16px;
+    }
+
+    input, select {
+      padding: 12px;
+      border-radius: 10px;
+      border: 1px solid #E5E7EB;
+    }
+
+    .actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 12px;
+      margin-top: 20px;
+    }
+
+    .btn-primary {
+      background: #2A5CAA;
+      color: white;
+      border: none;
+      padding: 10px 18px;
+      border-radius: 10px;
+    }
+
+    .btn-secondary {
+      background: white;
+      border: 1px solid #E5E7EB;
+      padding: 10px 18px;
+      border-radius: 10px;
+      text-decoration: none;
+      color: #1F2937;
+    }
+
+    .alert {
+      background: #FDECEA;
+      color: #C62828;
+      padding: 12px;
+      border-radius: 10px;
+      margin-bottom: 16px;
+    }
+  </style>
+</head>
+
+<body>
+<div class="container">
+
+  <h1><%= slot ? 'Editar turno' : 'Crear turno' %></h1>
+
+  <% if (errors.length) { %>
+    <div class="alert">
+      <% errors.forEach(e => { %>
+        <div><%= e %></div>
+      <% }) %>
+    </div>
+  <% } %>
+
+  <form method="post" class="card">
+
+    <div class="field">
+      <label>Profesional</label>
+      <select name="profesional_id" required>
+        <% profesionales.forEach(p => { %>
+          <option value="<%= p.profesional_id %>" <%= slot?.profesional_id == p.profesional_id ? 'selected' : '' %>>
+            <%= p.nombre %> <%= p.apellido %>
+          </option>
+        <% }) %>
+      </select>
+    </div>
+
+    <div class="field">
+      <label>Fecha</label>
+      <input type="date" name="fecha" value="<%= slot?.fecha || '' %>" required>
+    </div>
+
+    <div class="field">
+      <label>Hora inicio</label>
+      <input type="time" name="hora_inicio" value="<%= slot?.hora_inicio || '' %>" required>
+    </div>
+
+    <div class="field">
+      <label>Hora fin</label>
+      <input type="time" name="hora_fin" value="<%= slot?.hora_fin || '' %>" required>
+    </div>
+
+    <% if (slot) { %>
+    <div class="field">
+      <label>Disponible</label>
+      <select name="disponible">
+        <option value="true" <%= slot.disponible ? 'selected' : '' %>>Sí</option>
+        <option value="false" <%= !slot.disponible ? 'selected' : '' %>>No</option>
+      </select>
+    </div>
+    <% } %>
+
+    <div class="actions">
+      <button class="btn-primary">Guardar</button>
+      <a href="/agenda_slot" class="btn-secondary">Cancelar</a>
+    </div>
+
+  </form>
+
+</div>
+</body>
+</html>

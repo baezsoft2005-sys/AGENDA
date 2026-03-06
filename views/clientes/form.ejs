@@ -1,0 +1,342 @@
+<style>
+  :root {
+    --primary-color: #6200ee;
+    --primary-light: #9d46ff;
+    --secondary-color: #03dac6;
+    --surface-color: #ffffff;
+    --background-color: #f5f5f5;
+    --text-primary: #212121;
+    --text-secondary: #666666;
+    --border-color: #e0e0e0;
+    --success-color: #4caf50;
+    --warning-color: #ff9800;
+    --error-color: #f44336;
+    --card-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    --card-shadow-hover: 0 8px 24px rgba(0,0,0,0.12);
+  }
+
+  body {
+    background-color: var(--background-color);
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+  }
+
+  h3 {
+    color: var(--primary-color);
+    font-weight: 700;
+    font-size: 2rem;
+    margin-bottom: 2rem;
+    padding-bottom: 1rem;
+    border-bottom: 3px solid var(--primary-light);
+    position: relative;
+  }
+
+  h3::before {
+    content: "";
+    position: absolute;
+    bottom: -3px;
+    left: 0;
+    width: 100px;
+    height: 3px;
+    background: linear-gradient(90deg, var(--primary-color), var(--primary-light));
+    border-radius: 3px;
+  }
+
+  /* Formulario */
+  form.card {
+    background: var(--surface-color) !important;
+    border: none;
+    border-radius: 20px;
+    padding: 2.5rem !important;
+    box-shadow: var(--card-shadow);
+    border: 1px solid var(--border-color);
+    animation: slideUp 0.4s ease-out;
+  }
+
+  @keyframes slideUp {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  /* Labels */
+  label {
+    font-weight: 600;
+    color: var(--text-primary);
+    margin-bottom: 0.75rem;
+    display: block;
+    font-size: 0.95rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  label::after {
+    content: "*";
+    color: var(--error-color);
+    margin-left: 0.25rem;
+    opacity: 0;
+    transition: opacity 0.2s ease;
+  }
+
+  label[for]:has(+ input[required])::after,
+  label[for]:has(+ textarea[required])::after,
+  label:has(+ .form-control[required])::after {
+    opacity: 1;
+  }
+
+  label:not(:has(+ *[required]))::after {
+    content: "";
+    display: none;
+  }
+
+  /* Inputs */
+  .form-control, .form-select {
+    border: 2px solid var(--border-color);
+    border-radius: 12px;
+    padding: 1rem 1.25rem;
+    font-size: 1rem;
+    transition: all 0.3s ease;
+    background-color: white;
+    color: var(--text-primary);
+  }
+
+  .form-control:focus, .form-select:focus {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 4px rgba(98, 0, 238, 0.1);
+    outline: none;
+  }
+
+  .form-control::placeholder {
+    color: #9e9e9e;
+    font-weight: 400;
+  }
+
+  /* Textarea específico */
+  textarea.form-control {
+    resize: vertical;
+    min-height: 120px;
+    line-height: 1.5;
+  }
+
+  textarea.form-control:focus {
+    border-color: var(--primary-color);
+  }
+
+  /* Select personalizado */
+  .form-select {
+    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3e%3cpath fill='none' stroke='%23606060' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='m2 5 6 6 6-6'/%3e%3c/svg%3e");
+    background-repeat: no-repeat;
+    background-position: right 1.25rem center;
+    background-size: 16px 12px;
+    appearance: none;
+    cursor: pointer;
+    padding-right: 3rem;
+    max-width: 250px;
+  }
+
+  /* Grupos de inputs */
+  .row.mb-3 {
+    margin-bottom: 2rem !important;
+  }
+
+  .mb-3:not(.row) {
+    margin-bottom: 2rem !important;
+  }
+
+  /* Botones */
+  .d-flex {
+    margin-top: 2.5rem;
+    padding-top: 2rem;
+    border-top: 2px solid #f0f0f0;
+  }
+
+  .btn {
+    border-radius: 12px;
+    padding: 1rem 2rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    font-size: 0.95rem;
+    border: none;
+    transition: all 0.3s ease;
+    min-width: 140px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+  }
+
+  .btn-secondary {
+    background-color: var(--text-secondary);
+    color: white;
+  }
+
+  .btn-secondary:hover {
+    background-color: #555;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  }
+
+  .btn-success {
+    background-color: var(--success-color);
+    color: white;
+  }
+
+  .btn-success:hover {
+    background-color: #3d8b40;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(76, 175, 80, 0.3);
+  }
+
+  .btn-success::after {
+    content: "✓";
+    font-size: 1.1rem;
+  }
+
+  /* Responsive */
+  @media (max-width: 768px) {
+    form.card {
+      padding: 1.75rem !important;
+      border-radius: 16px;
+    }
+
+    h3 {
+      font-size: 1.75rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .form-control, .form-select {
+      padding: 0.875rem 1rem;
+    }
+
+    .btn {
+      width: 100%;
+      margin-bottom: 0.75rem;
+    }
+
+    .d-flex {
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+  }
+
+  @media (max-width: 576px) {
+    form.card {
+      padding: 1.5rem !important;
+      border-radius: 12px;
+    }
+
+    h3 {
+      font-size: 1.5rem;
+    }
+
+    label {
+      font-size: 0.875rem;
+    }
+
+    .form-control, .form-select {
+      padding: 0.75rem;
+      font-size: 0.95rem;
+    }
+  }
+
+  /* Estados de validación */
+  .form-control:invalid:not(:placeholder-shown) {
+    border-color: var(--error-color);
+  }
+
+  .form-control:valid:not(:placeholder-shown) {
+    border-color: var(--success-color);
+  }
+
+  /* Helper text */
+  .form-text {
+    color: var(--text-secondary);
+    font-size: 0.85rem;
+    margin-top: 0.5rem;
+    display: block;
+  }
+
+  /* Animación de focus en labels */
+  label {
+    position: relative;
+  }
+
+  label:has(+ .form-control:focus) {
+    color: var(--primary-color);
+  }
+</style>
+
+<h3 class="mb-3"><%= cliente ? "Editar Cliente" : "Nuevo Cliente" %></h3>
+
+<form method="POST" action="<%= cliente ? '/clientes/' + cliente.cliente_id : '/clientes' %>" class="card card-body">
+
+  <div class="row mb-3">
+    <div class="col-12 col-md-6">
+      <label>Nombre</label>
+      <input type="text" name="nombre" class="form-control" required
+        value="<%= cliente?.nombre || '' %>"
+        placeholder="Ingrese el nombre del cliente">
+      <small class="form-text">Requerido. Mínimo 2 caracteres.</small>
+    </div>
+
+    <div class="col-12 col-md-6">
+      <label>Apellido</label>
+      <input type="text" name="apellido" class="form-control" required
+        value="<%= cliente?.apellido || '' %>"
+        placeholder="Ingrese el apellido del cliente">
+      <small class="form-text">Requerido. Mínimo 2 caracteres.</small>
+    </div>
+  </div>
+
+  <div class="row mb-3">
+    <div class="col-12 col-md-6">
+      <label>Teléfono</label>
+      <input type="tel" name="telefono" class="form-control"
+        value="<%= cliente?.telefono || '' %>"
+        placeholder="Ej: +54 11 1234-5678"
+        pattern="[0-9\s\+\-\(\)]+">
+      <small class="form-text">Opcional. Formato internacional.</small>
+    </div>
+
+    <div class="col-12 col-md-6">
+      <label>Email</label>
+      <input type="email" name="email" class="form-control" required
+        value="<%= cliente?.email || '' %>"
+        placeholder="cliente@ejemplo.com">
+      <small class="form-text">Requerido. Debe ser un email válido.</small>
+    </div>
+  </div>
+
+  <div class="mb-3">
+    <label>Observaciones</label>
+    <textarea name="observaciones" class="form-control" rows="4"
+      placeholder="Notas adicionales sobre el cliente (opcional)"><%= cliente?.observaciones || '' %></textarea>
+    <small class="form-text">Información adicional relevante para el servicio.</small>
+  </div>
+
+  <div class="mb-3">
+    <label>Estado</label>
+    <select name="estado" class="form-select">
+      <option value="ACTIVO" <%= cliente?.estado === "ACTIVO" ? "selected" : "" %>>Activo</option>
+      <option value="INACTIVO" <%= cliente?.estado === "INACTIVO" ? "selected" : "" %>>Inactivo</option>
+    </select>
+    <small class="form-text">Los clientes inactivos no podrán reservar turnos.</small>
+  </div>
+
+  <div class="d-flex flex-column flex-sm-row justify-content-end gap-2">
+    <a href="/clientes" class="btn btn-secondary">
+      <span class="d-none d-sm-inline">Cancelar</span>
+      <span class="d-sm-none">× Cancelar</span>
+    </a>
+    <button type="submit" class="btn btn-success">
+      <span class="d-none d-sm-inline"><%= cliente ? "Actualizar" : "Crear" %> Cliente</span>
+      <span class="d-sm-none"><%= cliente ? "Actualizar" : "Crear" %></span>
+    </button>
+  </div>
+
+</form>
